@@ -12,8 +12,8 @@ python3 -m http.server 8123    # http://localhost:8123
 
 ## Put it on the iPad
 
-GitHub Pages serves it: `.github/workflows/pages.yml` publishes the repo on every push to `main`
-(one-time: Settings → Pages → Source: GitHub Actions). The address is
+GitHub Pages serves the `gh-pages` branch, and `.github/workflows/pages.yml` keeps that branch equal
+to `main`, so a push to `main` is all it takes. The address is
 `https://jklewa.github.io/animal-sound-book/`, open to anyone who has it. Open it in Safari on the
 iPad, then Share → Add to Home Screen.
 
