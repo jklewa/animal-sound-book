@@ -50,7 +50,9 @@ button colour), one list of pages per book (the words, the scenery, where each p
 `BOOKS` (title, cover, which buttons its module has). A new sound needs an entry in `ALL`, its id
 in a book's `keys`, a place on a page, `sounds/<id>.mp3` (mono, a few seconds), and its name in the
 list in `sw.js`.
-After changing any file, bump `V` in `sw.js` so iPads that hold a copy fetch the new one.
+Nothing else is needed to ship a change: every push to `main` is published as a new version, and
+an iPad that holds a copy fetches it the next time the book is opened with internet, then reloads
+into it. With no internet it keeps using the copy it has.
 
 ## Recordings
 

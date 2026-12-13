@@ -413,8 +413,21 @@
   if (start0) open(start0); else { open(BOOKS[0]); shelf(); }
   initAudio();
 
-  // Keeps a copy for when there is no internet. Needs https, so a plain file or http page just skips it.
+  // The worker (sw.js) keeps a copy of the whole book on the iPad, so it opens with no internet.
+  // Each time the page is opened or brought back to the front, and there is internet, it asks for a
+  // newer version; when one has been fetched whole, the page reloads into it. Needs https, so a
+  // plain file or http page just skips all this.
   if ("serviceWorker" in navigator && /^https:|^http:\/\/localhost/.test(location.href) && !inline) {
-    navigator.serviceWorker.register("sw.js").catch(function () {});
+    var hadWorker = !!navigator.serviceWorker.controller, reloading = false;
+    navigator.serviceWorker.addEventListener("controllerchange", function () {
+      if (!hadWorker || reloading) return;                 // the very first install is not an update
+      reloading = true; location.reload();
+    });
+    navigator.serviceWorker.register("sw.js").then(function (reg) {
+      function check() { if (navigator.onLine !== false) reg.update().catch(function () {}); }
+      document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
+      window.addEventListener("online", check);
+      check();
+    }).catch(function () {});
   }
 })();
