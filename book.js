@@ -50,27 +50,27 @@
              hill(-20, 38, 80, 60, "#8fd46a") + hill(45, 34, 85, 60, "#7cc95a") + prop("barn", 76, 36, 40) + prop("tree", 8, 40, 24) +
              ground("#6fbf4d") + '<i class="fence" style="top:50%"></i>' +
              prop("sunflower", 30, 50, 13) + prop("daisy", 46, 93, 9) + prop("grass", 92, 92, 10) + prop("grass", 8, 94, 10),
-      animals: [ { id: "cow", x: 20, y: 72, s: 32, d: 0 }, { id: "horse", x: 48, y: 56, s: 30, d: .6 }, { id: "pig", x: 60, y: 84, s: 26, d: 1.1 }, { id: "sheep", x: 84, y: 72, s: 28, d: 1.7 } ] },
+      animals: [ { id: "cow", x: 17, y: 76, s: 36, d: 0 }, { id: "horse", x: 50, y: 52, s: 34, d: .6 }, { id: "pig", x: 55, y: 84, s: 27, d: 1.1 }, { id: "sheep", x: 85, y: 70, s: 32, d: 1.7, f: 1 } ] },
     { words: "Splish, splash by the pond!", sky: "sky-pond",
       scene: prop("cloud", 18, 12, 22) + prop("cloud", 70, 18, 16, "animation-delay:-12s") +
              hill(-10, 36, 120, 60, "#8fd46a") + prop("tree", 90, 34, 28) + ground("#74c455") +
              '<i class="water" style="left:30%;top:58%;width:60%;height:36%"></i>' +
              prop("reeds", 34, 58, 14) + prop("reeds", 88, 64, 12, "animation-delay:-2s") + prop("flower", 8, 90, 10) + prop("fish", 78, 84, 8),
-      animals: [ { id: "rooster", x: 16, y: 52, s: 30, d: .2 }, { id: "goat", x: 66, y: 42, s: 28, d: .9 }, { id: "duck", x: 58, y: 74, s: 26, d: 1.4 }, { id: "frog", x: 22, y: 84, s: 24, d: .5 } ] },
+      animals: [ { id: "rooster", x: 16, y: 52, s: 36, d: .2 }, { id: "goat", x: 66, y: 42, s: 34, d: .9, f: 1 }, { id: "duck", x: 58, y: 74, s: 31, d: 1.4 }, { id: "frog", x: 22, y: 84, s: 24, d: .5 } ] },
     { words: "Who plays in the garden?", sky: "sky-day",
       scene: prop("sun", 88, 14, 24) + prop("cloud", 30, 12, 20) + prop("house", 22, 38, 44) + prop("tree", 86, 40, 34) +
              ground("#7ccf5c", 74) + '<i class="fence" style="top:50%;left:46%"></i>' +
              prop("tulip", 54, 56, 11) + prop("flower", 44, 92, 10) + prop("daisy", 92, 90, 10) + prop("grass", 10, 92, 10),
-      animals: [ { id: "dog", x: 30, y: 76, s: 32, d: 0 }, { id: "cat", x: 70, y: 80, s: 28, d: .8 }, { id: "bird", x: 86, y: 28, s: 16, d: 1.3 }, { id: "bee", x: 58, y: 36, s: 15, d: .4 } ] },
+      animals: [ { id: "dog", x: 30, y: 76, s: 38, d: 0 }, { id: "cat", x: 70, y: 80, s: 34, d: .8, f: 1 }, { id: "bird", x: 86, y: 28, s: 19, d: 1.3, f: 1 }, { id: "bee", x: 58, y: 36, s: 15, d: .4 } ] },
     { words: "Far away, where it is hot…", sky: "sky-gold",
       scene: prop("sun", 50, 16, 28) + hill(-30, 40, 90, 50, "#e9b24f") + hill(40, 36, 100, 60, "#e2a640") + ground("#d99a35") +
              prop("palm", 10, 40, 40) + prop("palm", 92, 44, 32, "animation-delay:-2s") + prop("cactus", 48, 90, 12) + prop("grass", 90, 92, 9),
-      animals: [ { id: "elephant", x: 28, y: 70, s: 38, d: 0 }, { id: "lion", x: 66, y: 78, s: 30, d: .7 }, { id: "monkey", x: 78, y: 40, s: 22, d: 1.2 } ] },
+      animals: [ { id: "elephant", x: 25, y: 72, s: 44, d: 0 }, { id: "lion", x: 72, y: 78, s: 34, d: .7, f: 1 }, { id: "monkey", x: 78, y: 40, s: 22, d: 1.2 } ] },
     { words: "Shh… it is night time.", sky: "sky-night",
       scene: STARS + prop("moon", 86, 16, 24) + prop("star", 30, 12, 6) + prop("star", 58, 22, 4, "animation-delay:-1s") +
              hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") +
              prop("pine", 14, 46, 40) + prop("pine", 36, 50, 24, "animation-delay:-2s") + prop("pine", 93, 54, 30, "animation-delay:-1s"),
-      animals: [ { id: "owl", x: 16, y: 26, s: 22, d: .3 }, { id: "wolf", x: 62, y: 74, s: 32, d: 1 } ] }
+      animals: [ { id: "owl", x: 16, y: 26, s: 22, d: .3 }, { id: "wolf", x: 62, y: 74, s: 38, d: 1 } ] }
   ];
 
   // A winter holiday story: snow at the playground, the icy pond, a polar bear, Santa, home by the fire.
@@ -83,17 +83,17 @@
     { words: "At the icy pond, friends slip and slide.", sky: "sky-snow",
       scene: hill(-10, 30, 60, 50, "#dcedf8") + prop("iceberg", 74, 30, 44) + ground("#fff") +
              '<i class="water" style="left:14%;top:56%;width:76%;height:40%;background:radial-gradient(ellipse at 50% 35%, #e3f6ff, #9fd8f2)"></i>' +
-             prop("snowpine", 10, 42, 24) + prop("fish", 88, 90, 8) + SNOW,
-      animals: [ { id: "penguin", x: 34, y: 70, s: 32, d: .2 }, { id: "seal", x: 68, y: 78, s: 30, d: .9 } ] },
+             prop("snowpine", 10, 42, 24) + prop("fish", 24, 88, 8) + SNOW,
+      animals: [ { id: "penguin", x: 34, y: 70, s: 32, d: .2 }, { id: "seal", x: 68, y: 74, s: 34, d: .9, f: 1 } ] },
     { words: "Look! A polar bear comes out to play.", sky: "sky-dusk",
-      scene: prop("moon", 14, 16, 22) + hill(-20, 42, 90, 60, "#d5e3f5") + hill(40, 38, 90, 60, "#c6d8f0") + ground("#eef5ff") +
+      scene: prop("moon", 14, 16, 22) + hill(-20, 42, 90, 60, "#d5e3f5") + hill(40, 38, 90, 60, "#b9cdea") + ground("#cfdff3") +
              prop("snowpine", 90, 42, 34) + prop("snowpine", 72, 48, 22, "animation-delay:-2s") + SNOW,
-      animals: [ { id: "polarbear", x: 34, y: 72, s: 38, d: 0 }, { id: "owl", x: 88, y: 22, s: 18, d: .6 }, { id: "wolf", x: 74, y: 82, s: 26, d: 1.2 } ] },
+      animals: [ { id: "polarbear", x: 34, y: 72, s: 46, d: 0 }, { id: "owl", x: 88, y: 22, s: 18, d: .6 }, { id: "wolf", x: 74, y: 82, s: 31, d: 1.2, f: 1 } ] },
     { words: "Jingle, jingle! Who is flying by?", sky: "sky-night",
       scene: STARS + prop("moon", 86, 16, 22) + prop("star", 14, 12, 5) + prop("star", 46, 8, 4, "animation-delay:-1s") +
              hill(-20, 50, 90, 60, "#cfdcf3") + hill(40, 46, 90, 60, "#bccdeb") + ground("#e4ecfb", 60) +
              prop("cabin", 14, 64, 26) + prop("snowpine", 90, 68, 24) + prop("sleigh", 70, 60, 34) + prop("gift", 50, 90, 10) + SNOW,
-      animals: [ { id: "reindeer", x: 32, y: 40, s: 30, d: .3 }, { id: "santa", x: 68, y: 46, s: 30, d: 1 } ] },
+      animals: [ { id: "reindeer", x: 32, y: 40, s: 36, d: .3, f: 1 }, { id: "santa", x: 68, y: 46, s: 30, d: 1 } ] },
     { words: "Warm and cozy. Happy holidays!", sky: "room",
       scene: '<i class="window" style="left:5%;top:6%"></i><i class="hearth" style="left:56%;top:26%"></i><i class="floor"></i>' +
              prop("gift", 12, 88, 12) + prop("teddy", 48, 88, 12) + prop("stocking", 64, 22, 9) + prop("stocking", 88, 22, 9, "transform:translate(-50%,-50%) scaleX(-1)"),
@@ -128,7 +128,7 @@
   }
   function decode(id, data) {
     ctx.decodeAudioData(data, function (buf) {            // callback form: Safari before 14.1 has no promise form
-      buffers[id] = buf;
+      buffers[id] = buf; env[id] = envelope(buf);
       if (wanted === id) { wanted = null; start(id); }
     }, function () {});
   }
@@ -159,10 +159,41 @@
   function start(id) {
     var src = ctx.createBufferSource(), gain = ctx.createGain();
     src.buffer = buffers[id]; src.connect(gain); gain.connect(ctx.destination);
-    var me = { id: id, src: src, gain: gain };
+    var me = { id: id, src: src, gain: gain, at: ctx.currentTime };
     src.onended = function () { if (playing === me) { playing = null; quiet(id); } };
     playing = me;
     src.start(0);
+  }
+
+  /* ---------- acting ---------- */
+  // The drawings are jointed (art.js). While a sound plays, each joint is posed from two numbers:
+  // a, which eases to 1 while the animal is sounding and back to 0 after, and v, the loudness of
+  // the recording at this instant. So a jaw opens on each bark and a howl holds the head up.
+  var env = {}, acts = [], raf = 0, lastTick = 0;
+  function envelope(buf) {
+    var d = buf.getChannelData(0), n = Math.max(1, Math.floor(buf.sampleRate / 60)), out = [], top = 0, i, j;
+    for (i = 0; i + n <= d.length; i += n) { var s = 0; for (j = i; j < i + n; j += 4) s += d[j] * d[j]; s = Math.sqrt(s / (n / 4)); out.push(s); if (s > top) top = s; }
+    for (i = 0; i < out.length; i++) out[i] = Math.min(1, Math.pow(out[i] / (top * .8 || 1), .7));
+    return out;
+  }
+  function act(node, id) {
+    for (var i = acts.length - 1; i >= 0; i--) if (acts[i].node === node) { ART.rest(acts[i].parts); acts.splice(i, 1); }
+    node.classList.add("act");
+    acts.push({ node: node, id: id, parts: ART.rigOf(node), a: 0, v: 0, t0: Date.now() });
+    if (!raf) { lastTick = Date.now(); raf = requestAnimationFrame(tick); }
+  }
+  function tick() {
+    var now = Date.now(), dt = Math.min(.1, (now - lastTick) / 1000); lastTick = now;
+    for (var i = acts.length - 1; i >= 0; i--) {
+      var m = acts[i], live = (playing && playing.id === m.id) || wanted === m.id, t = (now - m.t0) / 1000, tv = 0;
+      if (live && playing && env[m.id]) tv = env[m.id][Math.floor((ctx.currentTime - playing.at) * 60)] || 0;
+      else if (live) tv = .5 + .5 * Math.sin(t * 14);                      // no sound (yet): mime it
+      m.a += ((live ? 1 : 0) - m.a) * Math.min(1, dt * (live ? 10 : 7));
+      m.v += (tv - m.v) * Math.min(1, dt * (tv > m.v ? 45 : 16));
+      if (!live && m.a < .02) { ART.rest(m.parts); m.node.classList.remove("act"); acts.splice(i, 1); }
+      else ART.pose(m.parts, m.a, m.v, t);
+    }
+    raf = acts.length ? requestAnimationFrame(tick) : 0;
   }
 
   /* ---------- an animal speaks ---------- */
@@ -180,7 +211,7 @@
     else { wanted = id; setTimeout(function () { if (!playing || playing.id !== id) quiet(id); }, 1600); }   // no sound (yet): still act it out
 
     if (!keys[id]) return;
-    keys[id].classList.add("on");
+    keys[id].classList.add("on"); act(keys[id], id);
     var words = $("words");
     words.innerHTML = a.line || "The " + a.name + " says <b>" + a.says + "!</b>";
     words.classList.remove("pop"); void words.offsetWidth; words.classList.add("pop");
@@ -189,13 +220,13 @@
     var star = pageEls[page].querySelector('[data-id="' + id + '"]');
     var x, y;
     if (star) {
-      star.classList.add("sing");
+      star.classList.add("sing"); act(star, id);
       var r = star.getBoundingClientRect();
       x = r.left + r.width / 2 - sr.left; y = r.top - sr.top;
       cameo.classList.remove("show");
     } else {                                              // not on this page: it pops up from the bottom
       cameo.firstChild.innerHTML = ART.pic[a.id];
-      cameo.classList.add("show");
+      cameo.classList.add("show"); act(cameo, id);
       x = sr.width / 2; y = sr.height * .5;
     }
     bubble.textContent = a.says + "!";
@@ -279,6 +310,7 @@
       var b = el("button", "animal");
       b.setAttribute("data-id", a.id);
       b.setAttribute("aria-label", a.name);
+      if (pos.f) b.className += " flip";
       b.style.cssText = "left:" + pos.x + "%;top:" + pos.y + "%;--s:" + pos.s + ";--d:-" + pos.d + "s";
       var s = el("span"); s.innerHTML = ART.pic[a.id]; b.appendChild(s);
       press(b, function () { speak(a.id); });

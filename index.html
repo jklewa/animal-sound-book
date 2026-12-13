@@ -67,9 +67,11 @@
   .animal span { transform-origin: 50% 95%; }
   .page.show .animal span { animation: popin .55s cubic-bezier(.2,1.5,.4,1) backwards; animation-delay: calc(var(--d, 0s) * -.18 + .12s); }
   @keyframes popin { 0% { transform: scale(0); } 100% { transform: scale(1); } }
-  /* making its sound: it hops, squashing as it lands, and rings spread out behind it */
-  .animal.sing span { animation: sing .56s ease-in-out infinite; }
-  @keyframes sing { 0%, 100% { transform: scale(1.14, 1.02); } 30% { transform: translateY(-9%) scale(1.08, 1.2); } 60% { transform: scale(1.2, 1.04); } }
+  /* making its sound: it steps forward a little and rings spread out behind it. The acting itself
+     (head to the sky, the mouth following the sound) is done joint by joint from book.js. */
+  .animal.flip { transform: translate(-50%, -50%) scaleX(-1); }
+  .animal.sing span { animation: sing .25s ease-out forwards; }
+  @keyframes sing { 100% { transform: scale(1.14); } }
   .animal.sing::after { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 90%; height: 90%; margin: -45% 0 0 -45%; border-radius: 50%; border: calc(var(--u) * 1) solid rgba(255,255,255,.9); animation: ring .8s ease-out infinite; }
   @keyframes ring { 0% { transform: scale(.5); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
 
@@ -113,32 +115,18 @@
   .water::after { content: ""; position: absolute; left: 30%; top: 30%; width: 40%; height: 40%; border-radius: 50%; border: 3px solid rgba(255,255,255,.7); animation: ripple2 3s ease-out infinite; }
   @keyframes ripple2 { 0% { transform: scale(.2); opacity: 1; } 100% { transform: scale(1.6); opacity: 0; } }
 
-  /* while it makes its sound (.sing on the page, .on on its button, .show on the pop-up) */
-  .sing .m-shut, .on .m-shut, #cameo.show .m-shut { opacity: 0; }
-  .sing .m-open, .on .m-open, #cameo.show .m-open { animation: chat .26s ease-in-out infinite alternate; }
-  @keyframes chat { 0% { transform: scaleY(.3); } 100% { transform: scaleY(1); } }
-  .sing .jaw, .on .jaw, #cameo.show .jaw { animation: jaw .22s ease-in-out infinite alternate; }
-  @keyframes jaw { 0% { transform: translateY(0); } 100% { transform: translateY(7px); } }
-  .sing .head, #cameo.show .head { animation: nod .28s ease-in-out infinite alternate; }
-  @keyframes nod { 0% { transform: rotate(-5deg); } 100% { transform: rotate(5deg) translateY(-2px); } }
-  .sing .howl, #cameo.show .howl { animation: howl 1.6s ease-in-out infinite alternate; }
-  @keyframes howl { 0% { transform: rotate(-14deg); } 100% { transform: rotate(-24deg) translateY(-3px); } }
-  .sing .tail, #cameo.show .tail { animation-duration: .22s; }
-  .sing .wing, #cameo.show .wing { animation: flap .2s ease-in-out infinite alternate; }
-  @keyframes flap { 0% { transform: scaleY(1) rotate(0); } 100% { transform: scaleY(.7) rotate(-8deg); } }
-  .sing .trunk, #cameo.show .trunk { animation: trunk .5s ease-in-out infinite alternate; }
-  @keyframes trunk { 0% { transform: rotate(-10deg); } 100% { transform: rotate(-34deg); } }
-  .sing .arm, #cameo.show .arm { animation: wave .5s ease-in-out infinite; }
-  .sing .boot-l, #cameo.show .boot-l { animation: stomp .44s ease-in-out infinite; }
-  .sing .boot-r, #cameo.show .boot-r { animation: stomp .44s ease-in-out -.22s infinite; }
-  @keyframes stomp { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-16px) rotate(-8deg); } }
-  .sing .bell, #cameo.show .bell { animation-duration: .16s; }
-  .sing .light, #cameo.show .light { animation-duration: .3s; }
-  .sing .flame, #cameo.show .flame { animation-duration: .16s; }
-  .sing .gust, #cameo.show .gust { animation-duration: .5s; }
-  .sing .foot, #cameo.show .foot { animation: stomp .3s ease-in-out infinite; }
-  /* the small pictures on buttons and covers hold still until pressed */
-  .key:not(.on) svg *, .cover svg * { animation: none !important; }
+  /* while it makes its sound (.act, set by book.js on the page, the button and the pop-up) the
+     joints are posed from the script, so their idle motion stops */
+  .act [data-m] { animation: none; }
+  .act .m-shut { opacity: 0; }
+  .trunk { animation: sway 3.2s ease-in-out infinite alternate; }
+  .trunk .trunk { animation-duration: 2.3s; }
+  .neck { animation: tilt 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+  .act .tail { animation-duration: .22s; }
+  .act .light { animation-duration: .3s; }
+  .act .flame { animation-duration: .16s; }
+  .act .gust { animation-duration: .5s; }
+  .puff { transform: scale(.1); }
   .animal::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -2%; height: 12%; border-radius: 50%; background: rgba(0,0,0,.16); z-index: -1; }
 
   /* what the animal says */
@@ -150,9 +138,9 @@
 
   /* an animal from another page pops up to answer its button */
   #cameo { position: absolute; z-index: 4; left: 50%; bottom: 0; line-height: 1; font-size: calc(var(--u) * 46); transform: translate(-50%, 110%); transition: transform .22s ease-in; pointer-events: none; }
-  #cameo.show { transform: translate(-50%, 12%); transition: transform .4s cubic-bezier(.2,1.5,.4,1); }
+  #cameo.show { transform: translate(-50%, 3%); transition: transform .4s cubic-bezier(.2,1.5,.4,1); }
   #cameo span { display: block; transform-origin: 50% 90%; }
-  #cameo.show span { animation: sing .56s ease-in-out infinite; }
+  
 
   /* turning pages */
   .turn { flex: 0 0 auto; width: calc(var(--u) * 13); height: calc(var(--u) * 13); min-width: 60px; min-height: 60px; border-radius: 50%; background: #ffd24d; color: var(--ink);
@@ -246,7 +234,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .snow { animation: none; }
-    .page.show .animal span, .body, .head, .tail, .ear, .wave, .sway, .drift, .rays, .gust, .flame, .light, .twinkle, .topstar { animation: none; }
+    .page.show .animal span, .body, .head, .neck, .trunk, .tail, .ear, .wave, .sway, .drift, .rays, .gust, .flame, .light, .twinkle, .topstar { animation: none; }
     .page.in-next, .page.in-prev { animation: none; }
   }
 </style>

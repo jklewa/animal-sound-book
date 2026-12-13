@@ -46,9 +46,14 @@ Triple-click again to leave.
 ## Change the book
 
 The pictures are drawn in `art.js`, one SVG per character and prop, all in the same flat style.
-Parts that move (eyes, ears, tails, wings, mouths) carry a class, and the motion is CSS in
-`index.html`: everything blinks and breathes while idle, and hops with its mouth open while its
-sound plays. A new character needs a drawing in `art.js` under the same id as its sound.
+Each character is a small skeleton of nested joints (body, neck, head, jaw, ears, tail, legs, wings,
+trunk). While idle the joints blink, breathe and wag from CSS in `index.html`. While a sound plays,
+`book.js` poses them from the recording itself: one number eases in while the animal is sounding
+(the wolf lifts its head to the sky, the elephant raises its trunk) and another follows the
+loudness moment by moment (a jaw opens on each bark or quack). Each joint's `data-m` says how far
+it turns, shifts or grows with those two numbers; the format is at the top of `art.js`. A new
+character needs a drawing in `art.js` under the same id as its sound, and a replaced sound is
+acted out with no further work.
 
 `book.js` starts with the data: `ALL` (everything that makes a sound: name, what it says, button colour), one list of pages per book (the words, the scenery, where each picture stands), and
 `BOOKS` (title, cover, which buttons its module has). A new sound needs an entry in `ALL`, its id
@@ -80,7 +85,7 @@ CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same lic
 | Bird | BigSoundBank 1670, Robin | Joseph Sardin | CC0 |
 | Bee | BigSoundBank 1000, Bumblebee | Joseph Sardin | CC0 |
 | Lion | Wikimedia Commons, Lion raring-sound1TamilNadu178.ogg | தகவலுழவன் | Public domain |
-| Monkey | SoundBible, Chimpanzee | Mike Koenig | CC BY 3.0 |
+| Monkey | SoundBible, Ape (hoots) then Chimpanzee (calls) | SoundBible (public domain); Mike Koenig | Public domain; CC BY 3.0 |
 | Wolf | Wolf howls.ogg | U.S. Fish and Wildlife Service | Public domain |
 
 Winter holiday (owl and wolf are shared with the animal book):
