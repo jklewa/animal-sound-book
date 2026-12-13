@@ -174,12 +174,14 @@
     var d = buf.getChannelData(0), n = Math.max(1, Math.floor(buf.sampleRate / 60)), out = [], top = 0, i, j;
     for (i = 0; i + n <= d.length; i += n) { var s = 0; for (j = i; j < i + n; j += 4) s += d[j] * d[j]; s = Math.sqrt(s / (n / 4)); out.push(s); if (s > top) top = s; }
     for (i = 0; i < out.length; i++) out[i] = Math.min(1, Math.pow(out[i] / (top * .8 || 1), .7));
-    return out;
+    var soft = [];                                        // average over about a twelfth of a second, so flutter in the recording does not show
+    for (i = 0; i < out.length; i++) { var sum = 0, c = 0; for (j = i - 2; j <= i + 2; j++) if (out[j] != null) { sum += out[j]; c++; } soft.push(sum / c < .12 ? 0 : sum / c); }
+    return soft;
   }
   function act(node, id) {
     for (var i = acts.length - 1; i >= 0; i--) if (acts[i].node === node) { ART.rest(acts[i].parts); acts.splice(i, 1); }
     node.classList.add("act");
-    acts.push({ node: node, id: id, parts: ART.rigOf(node), a: 0, v: 0, t0: Date.now() });
+    acts.push({ node: node, id: id, parts: ART.rigOf(node), a: 0, v: 0, u: 0, t0: Date.now() });
     if (!raf) { lastTick = Date.now(); raf = requestAnimationFrame(tick); }
   }
   function tick() {
@@ -187,11 +189,12 @@
     for (var i = acts.length - 1; i >= 0; i--) {
       var m = acts[i], live = (playing && playing.id === m.id) || wanted === m.id, t = (now - m.t0) / 1000, tv = 0;
       if (live && playing && env[m.id]) tv = env[m.id][Math.floor((ctx.currentTime - playing.at) * 60)] || 0;
-      else if (live) tv = .5 + .5 * Math.sin(t * 14);                      // no sound (yet): mime it
-      m.a += ((live ? 1 : 0) - m.a) * Math.min(1, dt * (live ? 10 : 7));
-      m.v += (tv - m.v) * Math.min(1, dt * (tv > m.v ? 45 : 16));
-      if (!live && m.a < .02) { ART.rest(m.parts); m.node.classList.remove("act"); acts.splice(i, 1); }
-      else ART.pose(m.parts, m.a, m.v, t);
+      else if (live) tv = .5 + .5 * Math.sin(t * 7);                       // no sound (yet): mime it
+      m.a += ((live ? 1 : 0) - m.a) * (1 - Math.exp(-dt * (live ? 7 : 4.5)));
+      m.v += (tv - m.v) * (1 - Math.exp(-dt * (tv > m.v ? 26 : 11)));      // mouths: quick to open, slower to close
+      m.u += (tv - m.u) * (1 - Math.exp(-dt * (tv > m.u ? 9 : 3.5)));      // bodies: swell and settle
+      if (!live && m.a < .01) { ART.rest(m.parts); m.node.classList.remove("act"); acts.splice(i, 1); }
+      else ART.pose(m.parts, m.a, m.v, t, m.u);
     }
     raf = acts.length ? requestAnimationFrame(tick) : 0;
   }
