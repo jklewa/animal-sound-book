@@ -84,7 +84,7 @@
   .turn.down { transform: translateY(4px); box-shadow: 0 1px 0 #d9a514; }
   .turn:focus-visible, .key:focus-visible, .animal:focus-visible { outline: 5px solid #fff; outline-offset: 3px; }
   #dots { position: absolute; z-index: 6; left: 0; right: 0; bottom: 14px; text-align: center; pointer-events: none; }
-  #dots i { display: inline-block; width: 14px; height: 14px; margin: 0 6px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 0 2px rgba(0,0,0,.12); transition: transform .2s; }
+  #dots i { display: inline-block; width: 14px; height: 14px; margin: 0 6px; border-radius: 50%; background: rgba(255,255,255,.6); box-shadow: 0 0 0 2px rgba(0,0,0,.28); transition: transform .2s; }
   #dots i.on { background: #fff; transform: scale(1.5); }
 
   /* ---- the sound module ---- */
@@ -105,6 +105,29 @@
   /* every touch shows where it landed, even one that hits nothing */
   .ripple { position: fixed; z-index: 9; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 6px solid rgba(255,255,255,.9); pointer-events: none; animation: ripple .45s ease-out forwards; }
   @keyframes ripple { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+
+  /* back to the shelf: hold for a second, and the ring fills while you do */
+  #books { position: absolute; top: 10px; right: 10px; width: 46px; height: 46px; border-radius: 50%; background: rgba(255,255,255,.35); display: flex; align-items: center; justify-content: center; font-size: 22px; line-height: 1; }
+  #books::after { content: ""; position: absolute; top: -5px; right: -5px; bottom: -5px; left: -5px; border-radius: 50%; border: 5px solid #fff; opacity: 0; transform: scale(.6); }
+  #books.holding::after { opacity: 1; transform: scale(1.25); transition: transform 1s linear, opacity .15s; }
+  #books.holding span { transform: scale(1.2); }
+
+  /* the shelf: one cover per book */
+  #shelf { position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: center;
+    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px); background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
+  body.shelf #shelf { display: flex; }
+  #covers { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .cover { position: relative; flex: 0 1 auto; width: 40vw; height: 52vw; max-height: 78vh; max-width: 60vh; margin: 0 3vw; border-radius: 14px 34px 34px 14px; border: 12px solid var(--board); border-left: 26px solid var(--spine);
+    box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 18px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  .cover.down { transform: scale(.96); }
+  .cover .pics { display: flex; align-items: flex-end; justify-content: center; font-size: min(11vw, 14vh); line-height: 1; }
+  .cover .pics span:nth-child(2) { font-size: 1.35em; margin: 0 -.08em; }
+  .cover .title { margin-top: 6%; padding: .25em .7em; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 900; font-size: min(4.4vw, 5.6vh); box-shadow: 0 5px 0 rgba(0,0,0,.14); }
+  .cover:focus-visible { outline: 5px solid #fff; outline-offset: 4px; }
+  body.tall #covers { flex-direction: column; }
+  body.tall .cover { width: 62vw; height: 40vh; max-width: none; margin: 2vh 0; }
+  body.tall .cover .pics { font-size: min(17vw, 11vh); }
+  body.tall .cover .title { font-size: min(6.4vw, 4.4vh); }
 
   /* portrait: the module goes under the page */
   body.tall { flex-direction: column; }
@@ -140,7 +163,35 @@
   .house::after { content: ""; position: absolute; left: 14%; bottom: 0; width: 26%; height: 62%; background: #8b5a2b; border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) 0 0;
     box-shadow: calc(var(--u) * 15) calc(var(--u) * -5) 0 calc(var(--u) * -2) #7fd0ff; }
 
+  /* winter */
+  .sky-snow { background: linear-gradient(#a9d3ee, #e6f3fb 62%); }
+  .sky-dusk { background: linear-gradient(#5a5fa8, #c9a7d6 55%, #f6cfc0 75%); }
+  .room { background: #f3c98b; }
+  .snow { top: -20%; left: 0; right: 0; height: 120%; z-index: 3; opacity: .95; animation: snow 9s linear infinite;
+    background-image: radial-gradient(circle, #fff 0 4px, transparent 5px), radial-gradient(circle, #fff 0 3px, transparent 4px), radial-gradient(circle, #fff 0 5px, transparent 6px);
+    background-size: 170px 150px, 110px 150px, 230px 150px; background-position: 20px 10px, 70px 80px, 140px 40px; }
+  .snow.far { opacity: .6; animation-duration: 15s; background-size: 90px 150px, 130px 150px, 70px 150px; background-position: 40px 60px, 10px 120px, 55px 20px; }
+  @keyframes snow { 0% { transform: translateY(0); } 100% { transform: translateY(150px); } }
+  .slide { width: calc(var(--u) * 34); height: calc(var(--u) * 34); }
+  .slide::before { content: ""; position: absolute; left: 4%; top: 0; width: 26%; height: 100%; border: calc(var(--u) * 1.4) solid #e2574c; border-bottom: 0; border-radius: calc(var(--u) * 2) calc(var(--u) * 2) 0 0;
+    background: repeating-linear-gradient(#e2574c 0 calc(var(--u) * 1.2), transparent calc(var(--u) * 1.2) calc(var(--u) * 5.5)); }
+  .slide::after { content: ""; position: absolute; left: 24%; top: 26%; width: 82%; height: calc(var(--u) * 5); background: #ffc83a; border-radius: 99px; transform: rotate(38deg); transform-origin: 0 50%; box-shadow: 0 calc(var(--u) * -1.2) 0 #fff; }
+  .swing { width: calc(var(--u) * 28); height: calc(var(--u) * 32); border: calc(var(--u) * 1.6) solid #4b8fd6; border-bottom: 0; border-radius: calc(var(--u) * 3) calc(var(--u) * 3) 0 0; }
+  .swing::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 62%; border-left: calc(var(--u) * .6) solid #7a6a5a; border-right: calc(var(--u) * .6) solid #7a6a5a; }
+  .swing::after { content: ""; position: absolute; left: 24%; right: 24%; top: 60%; height: calc(var(--u) * 2.4); background: #e2574c; border-radius: 99px; box-shadow: 0 calc(var(--u) * -1) 0 #fff; }
+  .berg { width: calc(var(--u) * 40); height: calc(var(--u) * 40); background: linear-gradient(100deg, #fff 50%, #cfe8f7 50%);
+    -webkit-clip-path: polygon(0 100%, 26% 30%, 40% 52%, 58% 0, 100% 100%); clip-path: polygon(0 100%, 26% 30%, 40% 52%, 58% 0, 100% 100%); }
+  .window { width: calc(var(--u) * 30); height: calc(var(--u) * 30); background: linear-gradient(#141b4d, #2d3f8f); border: calc(var(--u) * 2) solid #fff; border-radius: calc(var(--u) * 2);
+    box-shadow: inset 0 calc(var(--u) * -4) 0 #e4ecfb; }
+  .window::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; margin-left: calc(var(--u) * -1); width: calc(var(--u) * 2); background: #fff; }
+  .window::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; margin-top: calc(var(--u) * -1); height: calc(var(--u) * 2); background: #fff; }
+  .hearth { width: calc(var(--u) * 48); height: 60%; background: #b5553c; border-top: calc(var(--u) * 4) solid #7a4a2b; border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) 0 0;
+    background-image: repeating-linear-gradient(transparent 0 calc(var(--u) * 4), rgba(0,0,0,.12) calc(var(--u) * 4) calc(var(--u) * 4.6)); }
+  .hearth::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 0; height: 62%; background: #2b1a14; border-radius: calc(var(--u) * 12) calc(var(--u) * 12) 0 0; }
+  .floor { left: 0; right: 0; bottom: 0; height: 22%; background: #a86f43; box-shadow: inset 0 calc(var(--u) * 1.2) 0 rgba(0,0,0,.12); }
+
   @media (prefers-reduced-motion: reduce) {
+    .snow { animation: none; }
     .animal span { animation: none; transform: scaleX(var(--fx, 1)); }
     .page.in-next, .page.in-prev { animation: none; }
   }
@@ -160,9 +211,14 @@
     </div>
   </main>
   <aside id="module" aria-label="Sound buttons">
+    <button id="books" aria-label="All books. Hold to open."><span>📚</span></button>
     <div id="grille"></div>
     <div id="keys"></div>
   </aside>
+
+  <div id="shelf" aria-label="Choose a book">
+    <div id="covers"></div>
+  </div>
 
 <script src="book.js"></script>
 </body>

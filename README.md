@@ -1,8 +1,18 @@
 # Animal sound book
 
-A page for the kids' iPad that works like a board book with a sound module on its side: pages of
-animals, and a grid of buttons that play each animal's sound. Tapping an animal on the page plays
+Sound books for the kids' iPad. Each works like a board book with a sound module on its side: pages
+of pictures, and a grid of buttons that play each one's sound. Tapping a picture on the page plays
 it too. Static files only, no server code; once opened it works with no internet.
+
+Two books sit on a shelf:
+
+- **Animal sounds**: farm, pond, garden, savanna and night, 17 animals.
+- **Winter holiday**: a short story in five pages. Snow at the playground with a snowman, the icy
+  pond with a penguin and a seal, a polar bear at dusk, Santa and a reindeer flying by, then home
+  by the tree and the fire. 12 sounds.
+
+The page opens on the book that was open last. To get back to the shelf, hold the small books
+button in the corner of the sound module for one second; a tap on it does nothing.
 
 ## Try it on this machine
 
@@ -35,9 +45,11 @@ Triple-click again to leave.
 
 ## Change the book
 
-`book.js` starts with two lists: `ANIMALS` (picture, name, what it says, button colour) and `PAGES`
-(the words, the scenery, where each animal stands). A new animal needs an entry in `ANIMALS`, a
-place on a page, `sounds/<id>.mp3` (mono, a few seconds), and its name in the list in `sw.js`.
+`book.js` starts with the data: `ALL` (everything that makes a sound: picture, name, what it says,
+button colour), one list of pages per book (the words, the scenery, where each picture stands), and
+`BOOKS` (title, cover, which buttons its module has). A new sound needs an entry in `ALL`, its id
+in a book's `keys`, a place on a page, `sounds/<id>.mp3` (mono, a few seconds), and its name in the
+list in `sw.js`.
 After changing any file, bump `V` in `sw.js` so iPads that hold a copy fetch the new one.
 
 ## Recordings
@@ -64,6 +76,21 @@ CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same lic
 | Lion | Wikimedia Commons, Lion raring-sound1TamilNadu178.ogg | தகவலுழவன் | Public domain |
 | Monkey | SoundBible, Chimpanzee | Mike Koenig | CC BY 3.0 |
 | Wolf | Wolf howls.ogg | U.S. Fish and Wildlife Service | Public domain |
+
+Winter holiday (owl and wolf are shared with the animal book):
+
+| Sound | Source | Author | Licence |
+|---|---|---|---|
+| Snowman's giggle | BigSoundBank 1418, Boy 2-3 years old, tickling | Joseph Sardin | CC0 |
+| Boots | BigSoundBank 0208, Footstep in the Snow | Joseph Sardin | CC0 |
+| Wind | BigSoundBank 0155, Whistling of the Wind | Joseph Sardin | CC0 |
+| Penguin | Wikimedia Commons, 20091121 Little Penguin calls at St Kilda Breakwater.ogg | Mikeybear | CC BY 3.0 |
+| Seal | SoundBible, Seal Call Zoo | Mike Koenig | CC BY 3.0 |
+| Polar bear | SoundBible, Bear And Ber Cubs (a bear, not a polar bear) | SoundBible | Public domain |
+| Reindeer's bells | BigSoundBank 0585, Bells of Santa Claus | Joseph Sardin | CC0 |
+| Santa | BigSoundBank 2074, Santa Claus, Oh Oh Oh | Joseph Sardin | CC0 |
+| Tree lights | Made for this book (a synthesised chime) | | CC0 |
+| Fire | BigSoundBank 0030, Fireplace | Joseph Sardin | CC0 |
 
 Wikimedia's file server often refuses cloud addresses outright (HTTP 429 with a ten-minute
 `Retry-After`); retrying does not help. BigSoundBank (`https://bigsoundbank.com/UPLOAD/mp3/<number>.mp3`)
