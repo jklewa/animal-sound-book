@@ -68,13 +68,13 @@ CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same lic
 | Cow | Mudchute cow 1.ogg | Secretlondon | CC BY-SA 3.0 / GFDL |
 | Pig | Mudchute pig 1.ogg, 2, 3 | Secretlondon | CC BY-SA 3.0 / GFDL |
 | Sheep | Mudchute sheep 1.ogg | Secretlondon | CC BY-SA 3.0 / GFDL |
-| Horse | Wiehern.ogg | Hü | Public domain |
+| Horse | BigSoundBank 0284, Neighing of a Horse | Joseph Sardin | CC0 |
 | Rooster | Rooster crowing.ogg | Filo gèn' | CC BY-SA 4.0 / GFDL |
 | Duck | SoundBible, Mallard Duck Quacking | Mike Koenig | CC BY 3.0 |
 | Frog | Single Frog Croak.oga | MichaeltheFox8621 | CC BY-SA 4.0 |
 | Dog | Barking of a dog.ogg | Amada44 | CC BY-SA 3.0 |
-| Cat | Meow of a pleading cat.oga | Heismark | Public domain |
-| Elephant | Elephant voice - trumpeting.ogg | தகவலுழவன் | CC0 |
+| Cat | Felis silvestris catus meows.ogg | Tobias Puderer | CC BY-SA 3.0 / GFDL |
+| Elephant | SoundBible, Elephant Trumpeting | SoundBible | CC BY 3.0 |
 | Owl | Strix aluco male.oga | Vianney Bajart (Vnyyy) | CC BY-SA 4.0 |
 | Goat | BigSoundBank 0279, Bleating Goat | Joseph Sardin | CC0 |
 | Bird | BigSoundBank 1670, Robin | Joseph Sardin | CC0 |
@@ -92,8 +92,8 @@ Winter holiday (owl and wolf are shared with the animal book):
 | Wind | BigSoundBank 0155, Whistling of the Wind | Joseph Sardin | CC0 |
 | Penguin | Wikimedia Commons, 20091121 Little Penguin calls at St Kilda Breakwater.ogg | Mikeybear | CC BY 3.0 |
 | Seal | SoundBible, Seal Call Zoo | Mike Koenig | CC BY 3.0 |
-| Polar bear | SoundBible, Bear And Ber Cubs (a bear, not a polar bear) | SoundBible | Public domain |
-| Reindeer's bells | BigSoundBank 0585, Bells of Santa Claus | Joseph Sardin | CC0 |
+| Polar bear | SoundBible, Bear (a grizzly, not a polar bear) | SoundBible | CC BY 3.0 |
+| Reindeer's bells | SoundBible, Sleigh Bells Ringing | Mike Koenig | CC BY 3.0 |
 | Santa | BigSoundBank 2074, Santa Claus, Oh Oh Oh | Joseph Sardin | CC0 |
 | Tree lights | Made for this book (a synthesised chime) | | CC0 |
 | Fire | BigSoundBank 0030, Fireplace | Joseph Sardin | CC0 |
@@ -101,3 +101,10 @@ Winter holiday (owl and wolf are shared with the animal book):
 Wikimedia's file server often refuses cloud addresses outright (HTTP 429 with a ten-minute
 `Retry-After`); retrying does not help. BigSoundBank (`https://bigsoundbank.com/UPLOAD/mp3/<number>.mp3`)
 answers at once.
+
+## Checking the sounds
+
+Every clip was checked with YAMNet, a sound-recognition model that names what a recording
+contains (moo, neigh, jingle bell, ...). Clips it could not recognise were replaced with ones it
+could. It has no labels for elephant, seal, penguin or monkey, and it does not recognise wind
+recordings, so those five rest on how their sources describe them and still need a human ear.
