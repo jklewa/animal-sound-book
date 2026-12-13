@@ -4,7 +4,7 @@
    V names the copy. The publish workflow replaces "dev" with the commit, so every push to main is a
    new version without anyone editing this line. */
 var V = "soundbook-dev";
-var FILES = ["./", "index.html", "book.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"]
+var FILES = ["./", "index.html", "art.js", "book.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"]
   .concat(["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "lion", "elephant", "monkey", "owl", "wolf", "snowman", "boots", "wind", "penguin", "seal", "polarbear", "reindeer", "santa", "tree", "fire"].map(function (a) { return "sounds/" + a + ".mp3"; }));
 self.addEventListener("install", function (e) {
   // cache: "reload" skips the browser's own cache, which could hand back last version's files

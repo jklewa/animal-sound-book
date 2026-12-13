@@ -45,8 +45,12 @@ Triple-click again to leave.
 
 ## Change the book
 
-`book.js` starts with the data: `ALL` (everything that makes a sound: picture, name, what it says,
-button colour), one list of pages per book (the words, the scenery, where each picture stands), and
+The pictures are drawn in `art.js`, one SVG per character and prop, all in the same flat style.
+Parts that move (eyes, ears, tails, wings, mouths) carry a class, and the motion is CSS in
+`index.html`: everything blinks and breathes while idle, and hops with its mouth open while its
+sound plays. A new character needs a drawing in `art.js` under the same id as its sound.
+
+`book.js` starts with the data: `ALL` (everything that makes a sound: name, what it says, button colour), one list of pages per book (the words, the scenery, where each picture stands), and
 `BOOKS` (title, cover, which buttons its module has). A new sound needs an entry in `ALL`, its id
 in a book's `keys`, a place on a page, `sounds/<id>.mp3` (mono, a few seconds), and its name in the
 list in `sw.js`.

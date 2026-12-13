@@ -7,110 +7,104 @@
   // c / cd: the button's colour and its shaded side.
   // Everything that makes a sound, in any book. line: the words shown when it is not "The x says y!".
   var ALL = [
-    { id: "cow",      pic: "🐄", name: "cow",      says: "Moo",              c: "#ff6b5e", cd: "#c9382c" },
-    { id: "pig",      pic: "🐖", name: "pig",      says: "Oink",             c: "#ff8fc0", cd: "#d4558f" },
-    { id: "sheep",    pic: "🐑", name: "sheep",    says: "Baa",              c: "#5cc8f0", cd: "#2590bd" },
-    { id: "horse",    pic: "🐎", name: "horse",    says: "Neigh",            c: "#ffa53d", cd: "#cf7410" },
-    { id: "rooster",  pic: "🐓", name: "rooster",  says: "Cock-a-doodle-doo", c: "#ff6b5e", cd: "#c9382c" },
-    { id: "duck",     pic: "🦆", name: "duck",     says: "Quack",            c: "#5fd08a", cd: "#2a9c58" },
-    { id: "goat",     pic: "🐐", name: "goat",     says: "Maa",              c: "#b78cf2", cd: "#8257c4" },
-    { id: "frog",     pic: "🐸", name: "frog",     says: "Ribbit",           c: "#5cc8f0", cd: "#2590bd" },
-    { id: "dog",      pic: "🐕", name: "dog",      says: "Woof",             c: "#ffa53d", cd: "#cf7410" },
-    { id: "cat",      pic: "🐈", name: "cat",      says: "Meow",             c: "#b78cf2", cd: "#8257c4" },
-    { id: "bird",     pic: "🐦", name: "bird",     says: "Tweet",            c: "#5fd08a", cd: "#2a9c58" },
-    { id: "bee",      pic: "🐝", name: "bee",      says: "Bzzz",             c: "#ff8fc0", cd: "#d4558f" },
-    { id: "lion",     pic: "🦁", name: "lion",     says: "Roar",             c: "#ffa53d", cd: "#cf7410" },
-    { id: "elephant", pic: "🐘", name: "elephant", says: "Toot",             c: "#5cc8f0", cd: "#2590bd" },
-    { id: "monkey",   pic: "🐒", name: "monkey",   says: "Ooh ooh",          c: "#ff6b5e", cd: "#c9382c" },
-    { id: "owl",      pic: "🦉", name: "owl",      says: "Hoo hoo",          c: "#b78cf2", cd: "#8257c4" },
-    { id: "wolf",     pic: "🐺", name: "wolf",     says: "Awoo",             c: "#5fd08a", cd: "#2a9c58" },
+    { id: "cow",      name: "cow",      says: "Moo",              c: "#ff6b5e", cd: "#c9382c" },
+    { id: "pig",      name: "pig",      says: "Oink",             c: "#ff8fc0", cd: "#d4558f" },
+    { id: "sheep",    name: "sheep",    says: "Baa",              c: "#5cc8f0", cd: "#2590bd" },
+    { id: "horse",    name: "horse",    says: "Neigh",            c: "#ffa53d", cd: "#cf7410" },
+    { id: "rooster",  name: "rooster",  says: "Cock-a-doodle-doo", c: "#ff6b5e", cd: "#c9382c" },
+    { id: "duck",     name: "duck",     says: "Quack",            c: "#5fd08a", cd: "#2a9c58" },
+    { id: "goat",     name: "goat",     says: "Maa",              c: "#b78cf2", cd: "#8257c4" },
+    { id: "frog",     name: "frog",     says: "Ribbit",           c: "#5cc8f0", cd: "#2590bd" },
+    { id: "dog",      name: "dog",      says: "Woof",             c: "#ffa53d", cd: "#cf7410" },
+    { id: "cat",      name: "cat",      says: "Meow",             c: "#b78cf2", cd: "#8257c4" },
+    { id: "bird",     name: "bird",     says: "Tweet",            c: "#5fd08a", cd: "#2a9c58" },
+    { id: "bee",      name: "bee",      says: "Bzzz",             c: "#ff8fc0", cd: "#d4558f" },
+    { id: "lion",     name: "lion",     says: "Roar",             c: "#ffa53d", cd: "#cf7410" },
+    { id: "elephant", name: "elephant", says: "Toot",             c: "#5cc8f0", cd: "#2590bd" },
+    { id: "monkey",   name: "monkey",   says: "Ooh ooh",          c: "#ff6b5e", cd: "#c9382c" },
+    { id: "owl",      name: "owl",      says: "Hoo hoo",          c: "#b78cf2", cd: "#8257c4" },
+    { id: "wolf",     name: "wolf",     says: "Awoo",             c: "#5fd08a", cd: "#2a9c58" },
     // the winter book
-    { id: "snowman",  pic: "⛄", name: "snowman",  says: "Hee hee",  line: "The snowman giggles, <b>Hee hee!</b>",   c: "#5cc8f0", cd: "#2590bd" },
-    { id: "boots",    pic: "🥾", name: "boots",    says: "Crunch",   line: "Boots in the snow go <b>Crunch!</b>",    c: "#ffa53d", cd: "#cf7410" },
-    { id: "wind",     pic: "🌬️", name: "wind",     says: "Whoosh",   line: "The cold wind blows, <b>Whoosh!</b>",    c: "#b78cf2", cd: "#8257c4" },
-    { id: "penguin",  pic: "🐧", name: "penguin",  says: "Squawk",                                                   c: "#ffa53d", cd: "#cf7410" },
-    { id: "seal",     pic: "🦭", name: "seal",     says: "Arf arf",                                                  c: "#5cc8f0", cd: "#2590bd" },
-    { id: "polarbear", pic: "🐻‍❄️", name: "polar bear", says: "Grrr",                                              c: "#ff8fc0", cd: "#d4558f" },
-    { id: "reindeer", pic: "🦌", name: "reindeer", says: "Jingle",   line: "The reindeer's bells go <b>Jingle!</b>", c: "#5fd08a", cd: "#2a9c58" },
-    { id: "santa",    pic: "🎅", name: "Santa",    says: "Ho ho ho", line: "Santa says <b>Ho ho ho!</b>",            c: "#ff6b5e", cd: "#c9382c" },
-    { id: "tree",     pic: "🎄", name: "tree",     says: "Twinkle",  line: "The tree lights go <b>Twinkle!</b>",     c: "#5fd08a", cd: "#2a9c58" },
-    { id: "fire",     pic: "🔥", name: "fire",     says: "Crackle",  line: "The warm fire goes <b>Crackle!</b>",     c: "#ffa53d", cd: "#cf7410" }
+    { id: "snowman",  name: "snowman",  says: "Hee hee",  line: "The snowman giggles, <b>Hee hee!</b>",   c: "#5cc8f0", cd: "#2590bd" },
+    { id: "boots",    name: "boots",    says: "Crunch",   line: "Boots in the snow go <b>Crunch!</b>",    c: "#ffa53d", cd: "#cf7410" },
+    { id: "wind",     name: "wind",     says: "Whoosh",   line: "The cold wind blows, <b>Whoosh!</b>",    c: "#b78cf2", cd: "#8257c4" },
+    { id: "penguin",  name: "penguin",  says: "Squawk",                                                   c: "#ffa53d", cd: "#cf7410" },
+    { id: "seal",     name: "seal",     says: "Arf arf",                                                  c: "#5cc8f0", cd: "#2590bd" },
+    { id: "polarbear", name: "polar bear", says: "Grrr",                                              c: "#ff8fc0", cd: "#d4558f" },
+    { id: "reindeer", name: "reindeer", says: "Jingle",   line: "The reindeer's bells go <b>Jingle!</b>", c: "#5fd08a", cd: "#2a9c58" },
+    { id: "santa",    name: "Santa",    says: "Ho ho ho", line: "Santa says <b>Ho ho ho!</b>",            c: "#ff6b5e", cd: "#c9382c" },
+    { id: "tree",     name: "tree",     says: "Twinkle",  line: "The tree lights go <b>Twinkle!</b>",     c: "#5fd08a", cd: "#2a9c58" },
+    { id: "fire",     name: "fire",     says: "Crackle",  line: "The warm fire goes <b>Crackle!</b>",     c: "#ffa53d", cd: "#cf7410" }
   ];
 
-  // x, y: where the animal stands, in % of the page. s: its size, in % of the page's shorter side.
-  // d: delay of its idle sway. Scenery is plain markup: <i class="e"> is a picture, other <i> are shapes.
+  // The pictures are drawn in art.js. On a page: x, y is where something stands, in % of the page;
+  // s is its size, in % of the page's shorter side; d staggers its idle motion.
+  function prop(name, x, y, s, style) { return '<i class="e" style="left:' + x + "%;top:" + y + "%;--s:" + s + ";" + (style || "") + '">' + ART.prop[name] + "</i>"; }
+  function hill(x, y, w, h, c) { return '<i class="hill" style="left:' + x + "%;top:" + y + "%;width:" + w + "%;height:" + h + "%;background:" + c + '"></i>'; }
+  function ground(c, h) { return '<i class="ground" style="background:' + c + (h ? ";height:" + h + "%" : "") + '"></i>'; }
+  var SNOW = '<i class="snow"></i><i class="snow far"></i>', STARS = '<i class="stars"></i>';
+
   var FARM_PAGES = [
     { words: "Good morning, farm!", sky: "sky-day",
-      scene: '<i class="sun" style="left:6%;top:7%"></i><i class="cloud" style="left:44%;top:9%"></i><i class="cloud" style="left:76%;top:22%;transform:scale(.7)"></i>' +
-             '<i class="hill" style="left:-20%;top:38%;width:80%;height:60%;background:#8fd46a"></i><i class="hill" style="left:45%;top:34%;width:85%;height:60%;background:#7cc95a"></i>' +
-             '<i class="barn" style="left:60%;top:16%"></i><i class="ground" style="background:#6fbf4d"></i><i class="fence" style="top:47%"></i>' +
-             '<i class="e" style="left:8%;top:44%;--s:12">🌻</i><i class="e" style="left:50%;top:92%;--s:9">🌼</i>',
-      animals: [ { id: "cow", x: 20, y: 68, s: 30, d: 0 }, { id: "horse", x: 44, y: 46, s: 26, d: .6, flip: 1 }, { id: "pig", x: 54, y: 78, s: 26, d: 1.1 }, { id: "sheep", x: 84, y: 66, s: 26, d: 1.7, flip: 1 } ] },
+      scene: prop("sun", 12, 16, 26) + prop("cloud", 52, 13, 22) + prop("cloud", 84, 26, 15, "animation-delay:-9s") +
+             hill(-20, 38, 80, 60, "#8fd46a") + hill(45, 34, 85, 60, "#7cc95a") + prop("barn", 76, 36, 40) + prop("tree", 8, 40, 24) +
+             ground("#6fbf4d") + '<i class="fence" style="top:50%"></i>' +
+             prop("sunflower", 30, 50, 13) + prop("daisy", 46, 93, 9) + prop("grass", 92, 92, 10) + prop("grass", 8, 94, 10),
+      animals: [ { id: "cow", x: 20, y: 72, s: 32, d: 0 }, { id: "horse", x: 48, y: 56, s: 30, d: .6 }, { id: "pig", x: 60, y: 84, s: 26, d: 1.1 }, { id: "sheep", x: 84, y: 72, s: 28, d: 1.7 } ] },
     { words: "Splish, splash by the pond!", sky: "sky-pond",
-      scene: '<i class="cloud" style="left:10%;top:8%"></i><i class="cloud" style="left:66%;top:14%;transform:scale(.8)"></i>' +
-             '<i class="hill" style="left:-10%;top:36%;width:120%;height:60%;background:#8fd46a"></i><i class="ground" style="background:#74c455"></i>' +
-             '<i class="water" style="left:26%;top:56%;width:62%;height:36%"></i>' +
-             '<i class="e" style="left:92%;top:38%;--s:22">🌳</i><i class="e" style="left:30%;top:62%;--s:8">🌿</i><i class="e" style="left:86%;top:80%;--s:8">🌾</i>',
-      animals: [ { id: "rooster", x: 18, y: 48, s: 30, d: .2, flip: 1 }, { id: "goat", x: 70, y: 38, s: 26, d: .9 }, { id: "duck", x: 58, y: 70, s: 26, d: 1.4 }, { id: "frog", x: 24, y: 84, s: 24, d: .5, flip: 1 } ] },
+      scene: prop("cloud", 18, 12, 22) + prop("cloud", 70, 18, 16, "animation-delay:-12s") +
+             hill(-10, 36, 120, 60, "#8fd46a") + prop("tree", 90, 34, 28) + ground("#74c455") +
+             '<i class="water" style="left:30%;top:58%;width:60%;height:36%"></i>' +
+             prop("reeds", 34, 58, 14) + prop("reeds", 88, 64, 12, "animation-delay:-2s") + prop("flower", 8, 90, 10) + prop("fish", 78, 84, 8),
+      animals: [ { id: "rooster", x: 16, y: 52, s: 30, d: .2 }, { id: "goat", x: 66, y: 42, s: 28, d: .9 }, { id: "duck", x: 58, y: 74, s: 26, d: 1.4 }, { id: "frog", x: 22, y: 84, s: 24, d: .5 } ] },
     { words: "Who plays in the garden?", sky: "sky-day",
-      scene: '<i class="sun" style="right:6%;top:6%"></i><i class="cloud" style="left:8%;top:10%"></i>' +
-             '<i class="house" style="left:8%;top:28%"></i><i class="ground" style="background:#7ccf5c;height:74%"></i><i class="fence" style="top:49%;left:52%"></i>' +
-             '<i class="e" style="left:88%;top:36%;--s:26">🌳</i><i class="e" style="left:60%;top:60%;--s:9">🌷</i><i class="e" style="left:42%;top:92%;--s:9">🌼</i><i class="e" style="left:92%;top:90%;--s:9">🌷</i>',
-      animals: [ { id: "dog", x: 34, y: 74, s: 34, d: 0, flip: 1 }, { id: "cat", x: 72, y: 78, s: 28, d: .8 }, { id: "bird", x: 84, y: 22, s: 18, d: 1.3 }, { id: "bee", x: 56, y: 40, s: 16, d: .4 } ] },
+      scene: prop("sun", 88, 14, 24) + prop("cloud", 30, 12, 20) + prop("house", 22, 38, 44) + prop("tree", 86, 40, 34) +
+             ground("#7ccf5c", 74) + '<i class="fence" style="top:50%;left:46%"></i>' +
+             prop("tulip", 54, 56, 11) + prop("flower", 44, 92, 10) + prop("daisy", 92, 90, 10) + prop("grass", 10, 92, 10),
+      animals: [ { id: "dog", x: 30, y: 76, s: 32, d: 0 }, { id: "cat", x: 70, y: 80, s: 28, d: .8 }, { id: "bird", x: 86, y: 28, s: 16, d: 1.3 }, { id: "bee", x: 58, y: 36, s: 15, d: .4 } ] },
     { words: "Far away, where it is hot…", sky: "sky-gold",
-      scene: '<i class="sun" style="left:42%;top:8%;background:#fff1a8"></i>' +
-             '<i class="hill" style="left:-30%;top:40%;width:90%;height:50%;background:#e9b24f"></i><i class="hill" style="left:40%;top:36%;width:100%;height:60%;background:#e2a640"></i>' +
-             '<i class="ground" style="background:#d99a35"></i>' +
-             '<i class="e" style="left:10%;top:36%;--s:30">🌴</i><i class="e" style="left:92%;top:40%;--s:24">🌴</i><i class="e" style="left:48%;top:92%;--s:9">🌵</i>',
-      animals: [ { id: "elephant", x: 28, y: 66, s: 38, d: 0, flip: 1 }, { id: "lion", x: 68, y: 76, s: 30, d: .7 }, { id: "monkey", x: 80, y: 36, s: 22, d: 1.2 } ] },
+      scene: prop("sun", 50, 16, 28) + hill(-30, 40, 90, 50, "#e9b24f") + hill(40, 36, 100, 60, "#e2a640") + ground("#d99a35") +
+             prop("palm", 10, 40, 40) + prop("palm", 92, 44, 32, "animation-delay:-2s") + prop("cactus", 48, 90, 12) + prop("grass", 90, 92, 9),
+      animals: [ { id: "elephant", x: 28, y: 70, s: 38, d: 0 }, { id: "lion", x: 66, y: 78, s: 30, d: .7 }, { id: "monkey", x: 78, y: 40, s: 22, d: 1.2 } ] },
     { words: "Shh… it is night time.", sky: "sky-night",
-      scene: '<i class="stars"></i><i class="moon" style="right:8%;top:8%"></i>' +
-             '<i class="hill" style="left:-20%;top:44%;width:90%;height:60%;background:#1f5a4a"></i><i class="hill" style="left:40%;top:40%;width:90%;height:60%;background:#1a4f41"></i>' +
-             '<i class="ground" style="background:#17463a"></i>' +
-             '<i class="e" style="left:14%;top:40%;--s:34">🌲</i><i class="e" style="left:34%;top:46%;--s:22">🌲</i><i class="e" style="left:94%;top:52%;--s:26">🌲</i>',
-      animals: [ { id: "owl", x: 15, y: 28, s: 26, d: .3 }, { id: "wolf", x: 62, y: 70, s: 32, d: 1 } ] }
+      scene: STARS + prop("moon", 86, 16, 24) + prop("star", 30, 12, 6) + prop("star", 58, 22, 4, "animation-delay:-1s") +
+             hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") +
+             prop("pine", 14, 46, 40) + prop("pine", 36, 50, 24, "animation-delay:-2s") + prop("pine", 93, 54, 30, "animation-delay:-1s"),
+      animals: [ { id: "owl", x: 16, y: 26, s: 22, d: .3 }, { id: "wolf", x: 62, y: 74, s: 32, d: 1 } ] }
   ];
 
   // A winter holiday story: snow at the playground, the icy pond, a polar bear, Santa, home by the fire.
-  var SNOW = '<i class="snow"></i><i class="snow far"></i>';
   var WINTER_PAGES = [
     { words: "Snow day! Let's build a snowman.", sky: "sky-snow",
-      scene: '<i class="cloud" style="left:8%;top:8%"></i><i class="cloud" style="left:62%;top:14%;transform:scale(.8)"></i>' +
-             '<i class="hill" style="left:-20%;top:40%;width:80%;height:60%;background:#e9f4fb"></i><i class="hill" style="left:42%;top:36%;width:90%;height:60%;background:#dcedf8"></i>' +
-             '<i class="slide" style="left:60%;top:22%"></i><i class="swing" style="left:6%;top:20%"></i>' +
-             '<i class="ground" style="background:#fff"></i>' +
-             '<i class="e" style="left:94%;top:48%;--s:20">🌲</i><i class="e" style="left:44%;top:90%;--s:9">🧤</i>' + SNOW,
-      animals: [ { id: "snowman", x: 46, y: 62, s: 34, d: 0 }, { id: "boots", x: 78, y: 82, s: 22, d: .8 }, { id: "wind", x: 20, y: 78, s: 24, d: 1.3 } ] },
+      scene: prop("cloud", 14, 12, 22) + prop("cloud", 70, 16, 16, "animation-delay:-10s") +
+             hill(-20, 40, 80, 60, "#e9f4fb") + hill(42, 36, 90, 60, "#dcedf8") + prop("slide", 78, 40, 38) + prop("swing", 16, 38, 34) +
+             ground("#fff") + prop("snowpine", 94, 58, 20) + prop("mitten", 44, 92, 8) + SNOW,
+      animals: [ { id: "snowman", x: 48, y: 64, s: 36, d: 0 }, { id: "boots", x: 78, y: 84, s: 22, d: .8 }, { id: "wind", x: 20, y: 80, s: 26, d: 1.3 } ] },
     { words: "At the icy pond, friends slip and slide.", sky: "sky-snow",
-      scene: '<i class="hill" style="left:-10%;top:30%;width:60%;height:50%;background:#dcedf8"></i>' +
-             '<i class="berg" style="left:58%;top:10%"></i><i class="berg" style="left:76%;top:20%;transform:scale(.7)"></i>' +
-             '<i class="ground" style="background:#fff"></i>' +
-             '<i class="water" style="left:14%;top:54%;width:76%;height:40%;background:radial-gradient(ellipse at 50% 35%, #e3f6ff, #9fd8f2)"></i>' +
-             '<i class="e" style="left:8%;top:40%;--s:20">🌲</i><i class="e" style="left:90%;top:88%;--s:10">🐟</i>' + SNOW,
-      animals: [ { id: "penguin", x: 34, y: 66, s: 30, d: .2 }, { id: "seal", x: 70, y: 76, s: 30, d: .9 } ] },
+      scene: hill(-10, 30, 60, 50, "#dcedf8") + prop("iceberg", 74, 30, 44) + ground("#fff") +
+             '<i class="water" style="left:14%;top:56%;width:76%;height:40%;background:radial-gradient(ellipse at 50% 35%, #e3f6ff, #9fd8f2)"></i>' +
+             prop("snowpine", 10, 42, 24) + prop("fish", 88, 90, 8) + SNOW,
+      animals: [ { id: "penguin", x: 34, y: 70, s: 32, d: .2 }, { id: "seal", x: 68, y: 78, s: 30, d: .9 } ] },
     { words: "Look! A polar bear comes out to play.", sky: "sky-dusk",
-      scene: '<i class="moon" style="left:8%;top:8%"></i>' +
-             '<i class="hill" style="left:-20%;top:42%;width:90%;height:60%;background:#d5e3f5"></i><i class="hill" style="left:40%;top:38%;width:90%;height:60%;background:#c6d8f0"></i>' +
-             '<i class="ground" style="background:#eef5ff"></i>' +
-             '<i class="e" style="left:90%;top:40%;--s:30">🌲</i><i class="e" style="left:74%;top:46%;--s:20">🌲</i>' + SNOW,
-      animals: [ { id: "polarbear", x: 36, y: 68, s: 38, d: 0 }, { id: "owl", x: 86, y: 26, s: 20, d: .6 }, { id: "wolf", x: 76, y: 80, s: 24, d: 1.2 } ] },
+      scene: prop("moon", 14, 16, 22) + hill(-20, 42, 90, 60, "#d5e3f5") + hill(40, 38, 90, 60, "#c6d8f0") + ground("#eef5ff") +
+             prop("snowpine", 90, 42, 34) + prop("snowpine", 72, 48, 22, "animation-delay:-2s") + SNOW,
+      animals: [ { id: "polarbear", x: 34, y: 72, s: 38, d: 0 }, { id: "owl", x: 88, y: 22, s: 18, d: .6 }, { id: "wolf", x: 74, y: 82, s: 26, d: 1.2 } ] },
     { words: "Jingle, jingle! Who is flying by?", sky: "sky-night",
-      scene: '<i class="stars"></i><i class="moon" style="right:8%;top:8%"></i>' +
-             '<i class="hill" style="left:-20%;top:50%;width:90%;height:60%;background:#cfdcf3"></i><i class="hill" style="left:40%;top:46%;width:90%;height:60%;background:#bccdeb"></i>' +
-             '<i class="ground" style="background:#e4ecfb;height:60%"></i>' +
-             '<i class="e" style="left:10%;top:62%;--s:16">🏠</i><i class="e" style="left:90%;top:70%;--s:22">🌲</i><i class="e" style="left:50%;top:88%;--s:10">🎁</i>' + SNOW,
-      animals: [ { id: "reindeer", x: 30, y: 36, s: 30, d: .3 }, { id: "santa", x: 66, y: 50, s: 30, d: 1 } ] },
+      scene: STARS + prop("moon", 86, 16, 22) + prop("star", 14, 12, 5) + prop("star", 46, 8, 4, "animation-delay:-1s") +
+             hill(-20, 50, 90, 60, "#cfdcf3") + hill(40, 46, 90, 60, "#bccdeb") + ground("#e4ecfb", 60) +
+             prop("cabin", 14, 64, 26) + prop("snowpine", 90, 68, 24) + prop("sleigh", 70, 60, 34) + prop("gift", 50, 90, 10) + SNOW,
+      animals: [ { id: "reindeer", x: 32, y: 40, s: 30, d: .3 }, { id: "santa", x: 68, y: 46, s: 30, d: 1 } ] },
     { words: "Warm and cozy. Happy holidays!", sky: "room",
       scene: '<i class="window" style="left:5%;top:6%"></i><i class="hearth" style="left:56%;top:26%"></i><i class="floor"></i>' +
-             '<i class="e" style="left:16%;top:88%;--s:10">🎁</i><i class="e" style="left:44%;top:90%;--s:9">🧸</i><i class="e" style="left:62%;top:20%;--s:8">🧦</i><i class="e" style="left:86%;top:20%;--s:8">🧦</i>',
-      animals: [ { id: "tree", x: 34, y: 62, s: 42, d: 0 }, { id: "fire", x: 74, y: 68, s: 22, d: .5 }, { id: "snowman", x: 11, y: 16, s: 12, d: 1 } ] }
+             prop("gift", 12, 88, 12) + prop("teddy", 48, 88, 12) + prop("stocking", 64, 22, 9) + prop("stocking", 88, 22, 9, "transform:translate(-50%,-50%) scaleX(-1)"),
+      animals: [ { id: "tree", x: 30, y: 60, s: 48, d: 0 }, { id: "fire", x: 76, y: 71, s: 30, d: .5 }, { id: "snowman", x: 11, y: 17, s: 13, d: 1 } ] }
   ];
 
   // module: the colour of the plastic sound module and its shaded side.
   var BOOKS = [
-    { id: "animals", title: "Animal sounds", cover: ["🐄", "🦁", "🐸"], sky: "sky-day", module: ["#ffc83a", "#d98f00", "#8a5a00"], pages: FARM_PAGES,
+    { id: "animals", title: "Animal sounds", cover: ["cow", "lion", "frog"], sky: "sky-day", module: ["#ffc83a", "#d98f00", "#8a5a00"], pages: FARM_PAGES,
       keys: ["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "lion", "elephant", "monkey", "owl", "wolf"] },
-    { id: "winter", title: "Winter holiday", cover: ["⛄", "🐧", "🎅"], sky: "sky-snow", module: ["#f0584c", "#b3312a", "#7a1c17"], pages: WINTER_PAGES,
+    { id: "winter", title: "Winter holiday", cover: ["snowman", "penguin", "santa"], sky: "sky-snow", module: ["#f0584c", "#b3312a", "#7a1c17"], pages: WINTER_PAGES,
       keys: ["snowman", "boots", "wind", "penguin", "seal", "polarbear", "owl", "wolf", "reindeer", "santa", "tree", "fire"] }
   ];
   var ANIMALS = [], PAGES = [], book = null;
@@ -200,7 +194,7 @@
       x = r.left + r.width / 2 - sr.left; y = r.top - sr.top;
       cameo.classList.remove("show");
     } else {                                              // not on this page: it pops up from the bottom
-      cameo.firstChild.textContent = a.pic;
+      cameo.firstChild.innerHTML = ART.pic[a.id];
       cameo.classList.add("show");
       x = sr.width / 2; y = sr.height * .5;
     }
@@ -282,11 +276,11 @@
     p.animals.forEach(function (pos) {
       var a = byId[pos.id];
       if (!(a.id in onPage)) onPage[a.id] = i;
-      var b = el("button", "animal" + (pos.flip ? " flip" : ""));
+      var b = el("button", "animal");
       b.setAttribute("data-id", a.id);
       b.setAttribute("aria-label", a.name);
       b.style.cssText = "left:" + pos.x + "%;top:" + pos.y + "%;--s:" + pos.s + ";--d:-" + pos.d + "s";
-      var s = el("span"); s.textContent = a.pic; b.appendChild(s);
+      var s = el("span"); s.innerHTML = ART.pic[a.id]; b.appendChild(s);
       press(b, function () { speak(a.id); });
       pg.appendChild(b);
     });
@@ -300,7 +294,7 @@
     k.setAttribute("aria-label", a.name);
     k.setAttribute("data-id", a.id);
     k.style.cssText = "--c:" + a.c + ";--cd:" + a.cd;
-    var s = el("span"); s.textContent = a.pic; k.appendChild(s);
+    var s = el("span"); s.innerHTML = ART.pic[a.id]; k.appendChild(s);
     press(k, function () { speak(a.id); });
     $("keys").appendChild(k);
     keys[a.id] = k;
@@ -321,7 +315,7 @@
   BOOKS.forEach(function (b) {
     var c = el("button", "cover " + b.sky);
     c.setAttribute("aria-label", b.title);
-    c.innerHTML = '<span class="pics"><span>' + b.cover.join("</span><span>") + '</span></span><span class="title">' + b.title + "</span>";
+    c.innerHTML = '<span class="pics">' + b.cover.map(function (id) { return "<span>" + ART.pic[id] + "</span>"; }).join("") + '</span><span class="title">' + b.title + "</span>";
     c.style.setProperty("--spine", b.module[0]);
     tap(c, function () { open(b); });
     $("covers").appendChild(c);
