@@ -72,7 +72,7 @@ CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same lic
 | Rooster | Rooster crowing.ogg | Filo gèn' | CC BY-SA 4.0 / GFDL |
 | Duck | BigSoundBank 0276, Ducks | Joseph Sardin | CC0 |
 | Frog | Single Frog Croak.oga | MichaeltheFox8621 | CC BY-SA 4.0 |
-| Dog | Barking of a dog.ogg | Amada44 | CC BY-SA 3.0 |
+| Dog | Barking of a dog 2.ogg | Amada44 | CC BY-SA 3.0 |
 | Cat | Felis silvestris catus meows.ogg | Tobias Puderer | CC BY-SA 3.0 / GFDL |
 | Elephant | SoundBible, Elephant Trumpeting | SoundBible | CC BY 3.0 |
 | Owl | Strix aluco male.oga | Vianney Bajart (Vnyyy) | CC BY-SA 4.0 |
