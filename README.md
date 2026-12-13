@@ -42,8 +42,8 @@ After changing any file, bump `V` in `sw.js` so iPads that hold a copy fetch the
 
 ## Recordings
 
-From Wikimedia Commons and BigSoundBank, trimmed and levelled. Those marked CC BY-SA are shared
-under that licence and must keep this credit if the book is passed on.
+From Wikimedia Commons, BigSoundBank and SoundBible, trimmed and levelled. Those marked CC BY or
+CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same licence.
 
 | Animal | File on Commons | Author | Licence |
 |---|---|---|---|
@@ -61,8 +61,10 @@ under that licence and must keep this credit if the book is passed on.
 | Goat | BigSoundBank 0279, Bleating Goat | Joseph Sardin | CC0 |
 | Bird | BigSoundBank 1670, Robin | Joseph Sardin | CC0 |
 | Bee | BigSoundBank 1000, Bumblebee | Joseph Sardin | CC0 |
+| Lion | Wikimedia Commons, Lion raring-sound1TamilNadu178.ogg | தகவலுழவன் | Public domain |
+| Monkey | SoundBible, Chimpanzee | Mike Koenig | CC BY 3.0 |
 | Wolf | Wolf howls.ogg | U.S. Fish and Wildlife Service | Public domain |
 
 Wikimedia's file server often refuses cloud addresses outright (HTTP 429 with a ten-minute
 `Retry-After`); retrying does not help. BigSoundBank (`https://bigsoundbank.com/UPLOAD/mp3/<number>.mp3`)
-answers at once. Still wanted: a lion and a monkey for the savanna page.
+answers at once.

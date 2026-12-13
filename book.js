@@ -18,7 +18,9 @@
     { id: "cat",      pic: "🐈", name: "cat",      says: "Meow",             c: "#b78cf2", cd: "#8257c4" },
     { id: "bird",     pic: "🐦", name: "bird",     says: "Tweet",            c: "#5fd08a", cd: "#2a9c58" },
     { id: "bee",      pic: "🐝", name: "bee",      says: "Bzzz",             c: "#ff8fc0", cd: "#d4558f" },
+    { id: "lion",     pic: "🦁", name: "lion",     says: "Roar",             c: "#ffa53d", cd: "#cf7410" },
     { id: "elephant", pic: "🐘", name: "elephant", says: "Toot",             c: "#5cc8f0", cd: "#2590bd" },
+    { id: "monkey",   pic: "🐒", name: "monkey",   says: "Ooh ooh",          c: "#ff6b5e", cd: "#c9382c" },
     { id: "owl",      pic: "🦉", name: "owl",      says: "Hoo hoo",          c: "#b78cf2", cd: "#8257c4" },
     { id: "wolf",     pic: "🐺", name: "wolf",     says: "Awoo",             c: "#5fd08a", cd: "#2a9c58" }
   ];
@@ -48,7 +50,7 @@
              '<i class="hill" style="left:-30%;top:40%;width:90%;height:50%;background:#e9b24f"></i><i class="hill" style="left:40%;top:36%;width:100%;height:60%;background:#e2a640"></i>' +
              '<i class="ground" style="background:#d99a35"></i>' +
              '<i class="e" style="left:10%;top:36%;--s:30">🌴</i><i class="e" style="left:92%;top:40%;--s:24">🌴</i><i class="e" style="left:48%;top:92%;--s:9">🌵</i>',
-      animals: [ { id: "elephant", x: 50, y: 66, s: 44, d: 0, flip: 1 } ] },
+      animals: [ { id: "elephant", x: 28, y: 66, s: 38, d: 0, flip: 1 }, { id: "lion", x: 68, y: 76, s: 30, d: .7 }, { id: "monkey", x: 80, y: 36, s: 22, d: 1.2 } ] },
     { words: "Shh… it is night time.", sky: "sky-night",
       scene: '<i class="stars"></i><i class="moon" style="right:8%;top:8%"></i>' +
              '<i class="hill" style="left:-20%;top:44%;width:90%;height:60%;background:#1f5a4a"></i><i class="hill" style="left:40%;top:40%;width:90%;height:60%;background:#1a4f41"></i>' +

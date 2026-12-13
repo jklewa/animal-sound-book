@@ -1,7 +1,7 @@
 /* Keeps the whole book on the iPad so it opens with no internet. Bump V after changing any file. */
-var V = "soundbook-2";
+var V = "soundbook-3";
 var FILES = ["./", "index.html", "book.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"]
-  .concat(["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "elephant", "owl", "wolf"].map(function (a) { return "sounds/" + a + ".mp3"; }));
+  .concat(["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "lion", "elephant", "monkey", "owl", "wolf"].map(function (a) { return "sounds/" + a + ".mp3"; }));
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(V).then(function (c) { return c.addAll(FILES); }).then(function () { return self.skipWaiting(); }));
 });
