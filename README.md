@@ -70,7 +70,7 @@ CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same lic
 | Sheep | Mudchute sheep 1.ogg | Secretlondon | CC BY-SA 3.0 / GFDL |
 | Horse | BigSoundBank 0284, Neighing of a Horse | Joseph Sardin | CC0 |
 | Rooster | Rooster crowing.ogg | Filo gèn' | CC BY-SA 4.0 / GFDL |
-| Duck | SoundBible, Mallard Duck Quacking | Mike Koenig | CC BY 3.0 |
+| Duck | BigSoundBank 0276, Ducks | Joseph Sardin | CC0 |
 | Frog | Single Frog Croak.oga | MichaeltheFox8621 | CC BY-SA 4.0 |
 | Dog | Barking of a dog.ogg | Amada44 | CC BY-SA 3.0 |
 | Cat | Felis silvestris catus meows.ogg | Tobias Puderer | CC BY-SA 3.0 / GFDL |
