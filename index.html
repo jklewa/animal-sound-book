@@ -32,8 +32,9 @@
   html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; overscroll-behavior: none; background: var(--table); color: var(--ink); font-family: var(--font); }
   body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex;
     /* The book runs almost to the glass: a thin rim of table, or the safe area where that is larger. */
-    padding: 6px;
-    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    /* Extra room at the top: iPadOS blurs a band under the status bar, and the book starts below it. */
+    padding: 32px 6px 8px;
+    padding: calc(env(safe-area-inset-top) + 32px) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
   button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; touch-action: none; }
 
@@ -116,7 +117,7 @@
 
   /* the shelf: one cover per book */
   #shelf { position: fixed; z-index: 20; top: 0; right: 0; bottom: 0; left: 0; display: none; align-items: center; justify-content: center;
-    padding: calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px); background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
+    padding: calc(env(safe-area-inset-top) + 36px) 20px calc(env(safe-area-inset-bottom) + 20px); background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
   body.shelf #shelf { display: flex; }
   #covers { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
   .cover { position: relative; flex: 0 1 auto; width: 40vw; height: 52vw; max-height: 78vh; max-width: 60vh; margin: 0 3vw; border-radius: 14px 34px 34px 14px; border: 12px solid var(--board); border-left: 26px solid var(--spine);

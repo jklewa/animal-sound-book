@@ -237,7 +237,7 @@
     var w = window.innerWidth, h = window.innerHeight, tall = h > w * 1.05, n = ANIMALS.length || 1;
     document.body.classList.toggle("tall", tall);
     // The grid of buttons takes about a third of the screen; pick the column count that gives the biggest buttons.
-    var boxW = tall ? w - 44 : w * .36, boxH = tall ? h * .37 : h - 48 - Math.min(w * .05, 60), best = 0, cols = 1;
+    var boxW = tall ? w - 44 : w * .36, boxH = tall ? h * .36 : h - 76 - Math.min(w * .05, 60), best = 0, cols = 1;
     for (var c = 1; c <= n; c++) {
       var rows = Math.ceil(n / c), b = Math.min(boxW / (c * 1.16), boxH / (rows * 1.16));
       if (b > best) { best = b; cols = c; }
