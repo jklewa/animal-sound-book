@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Animal Sounds">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#1f5c8a">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -31,13 +31,15 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; overscroll-behavior: none; background: var(--table); color: var(--ink); font-family: var(--font); }
   body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex;
-    padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px);
+    /* The book runs almost to the glass: a thin rim of table, or the safe area where that is larger. */
+    padding: 6px;
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
     background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
   button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; touch-action: none; }
 
   /* ---- the page ---- */
   #book { flex: 1 1 0; min-width: 0; min-height: 0; position: relative; background: var(--board); border-radius: 34px 10px 10px 34px; padding: 12px;
-    box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 18px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; }
+    box-shadow: 0 4px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; }
   /* The words, with the page-turn arrows in the top corners: the bottom corners and the sides are
      where small hands hold the iPad. */
   #head { flex: 0 0 auto; display: flex; align-items: center; padding: 2px 4px 12px; }
@@ -88,8 +90,8 @@
   #dots i.on { background: #fff; transform: scale(1.5); }
 
   /* ---- the sound module ---- */
-  #module { flex: 0 0 auto; position: relative; background: var(--module); border-radius: 10px 34px 34px 10px; margin-left: 8px; padding: 14px;
-    box-shadow: 0 10px 0 var(--module-edge), 0 18px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #module { flex: 0 0 auto; position: relative; background: var(--module); border-radius: 10px 34px 34px 10px; margin-left: 6px; padding: 14px;
+    box-shadow: 0 4px 0 var(--module-edge); display: flex; flex-direction: column; align-items: center; justify-content: center; }
   #grille { flex: 0 0 auto; width: calc(var(--b) * 1.5); height: calc(var(--b) * .42); margin-bottom: calc(var(--b) * .16); border-radius: 99px;
     background-image: radial-gradient(circle, var(--hole) 0 34%, transparent 38%); background-size: calc(var(--b) * .14) calc(var(--b) * .14); background-position: center; opacity: .75; }
   #keys { display: grid; grid-template-columns: repeat(var(--cols, 3), var(--b)); grid-auto-rows: var(--b); grid-gap: calc(var(--b) * .16); }
@@ -133,7 +135,7 @@
   body.tall { flex-direction: column; }
   body.tall #book { border-radius: 34px 34px 10px 10px; }
   body.tall #stage { border-radius: 24px 24px 6px 6px; }
-  body.tall #module { margin: 8px 0 0; border-radius: 10px 10px 34px 34px; }
+  body.tall #module { margin: 6px 0 0; border-radius: 10px 10px 34px 34px; }
   body.tall #grille { display: none; }
 
   /* ---- scenery ---- */
