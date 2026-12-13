@@ -33,8 +33,8 @@
   body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex;
     /* The book runs almost to the glass: a thin rim of table, or the safe area where that is larger. */
     /* Extra room at the top: iPadOS blurs a band under the status bar, and the book starts below it. */
-    padding: 32px 6px 8px;
-    padding: calc(env(safe-area-inset-top) + 32px) max(6px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+    padding: 32px 6px 6px;
+    padding: calc(env(safe-area-inset-top) + 32px) max(6px, env(safe-area-inset-right)) 6px max(6px, env(safe-area-inset-left));
     background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
   button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; touch-action: none; }
 
