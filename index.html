@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Animal Sounds">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1f5c8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<title>Animal sound book</title>
+<style>
+  /* A board book lying on a table: the page on one side, the plastic sound module with its grid
+     of buttons on the other. One visual world, no light/dark variants. Written for old iPads too:
+     no container queries, no flex gap, no aspect-ratio. */
+  :root {
+    color-scheme: light;
+    --table: #1f5c8a;        /* what the book lies on */
+    --board: #fff7e2;        /* the cardboard edge of the page */
+    --ink: #2b2350;          /* text */
+    --module: #ffc83a;       /* the plastic sound module */
+    --module-edge: #d98f00;  /* its shaded side */
+    --hole: #8a5a00;         /* speaker holes */
+    --font: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Nunito", "Segoe UI", Arial, sans-serif;
+    --u: 6px;                /* 1% of the page's shorter side, set by script */
+    --b: 80px;               /* one sound button's side, set by script */
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  html, body { margin: 0; height: 100%; overflow: hidden; touch-action: none; overscroll-behavior: none; background: var(--table); color: var(--ink); font-family: var(--font); }
+  body { position: fixed; top: 0; right: 0; bottom: 0; left: 0; display: flex;
+    padding: calc(env(safe-area-inset-top) + 14px) calc(env(safe-area-inset-right) + 14px) calc(env(safe-area-inset-bottom) + 14px) calc(env(safe-area-inset-left) + 14px);
+    background: radial-gradient(120% 90% at 30% 20%, #2f79b0, var(--table) 70%); }
+  button { font: inherit; color: inherit; border: 0; padding: 0; margin: 0; background: none; touch-action: none; }
+
+  /* ---- the page ---- */
+  #book { flex: 1 1 0; min-width: 0; min-height: 0; position: relative; background: var(--board); border-radius: 34px 10px 10px 34px; padding: 12px;
+    box-shadow: 0 10px 0 rgba(0,0,0,.18), 0 18px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; }
+  /* The words, with the page-turn arrows in the top corners: the bottom corners and the sides are
+     where small hands hold the iPad. */
+  #head { flex: 0 0 auto; display: flex; align-items: center; padding: 2px 4px 12px; }
+  #words { flex: 1 1 0; min-width: 0; text-align: center; font-weight: 800; line-height: 1.1; font-size: calc(var(--u) * 6); padding: 0 10px; }
+  #words b { color: #e2481f; text-transform: uppercase; letter-spacing: .02em; }
+  #words.pop { animation: words .35s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes words { 0% { transform: scale(.9); } 100% { transform: scale(1); } }
+  #stage { flex: 1 1 0; min-height: 0; position: relative; border-radius: 24px 6px 6px 24px; overflow: hidden; background: #bfe6ff; }
+  .page { position: absolute; top: 0; right: 0; bottom: 0; left: 0; overflow: hidden; display: none; }
+  .page.show { display: block; }
+  .page.in-next { animation: inNext .38s ease-out; }
+  .page.in-prev { animation: inPrev .38s ease-out; }
+  @keyframes inNext { 0% { transform: translateX(100%); } 100% { transform: none; } }
+  @keyframes inPrev { 0% { transform: translateX(-100%); } 100% { transform: none; } }
+  .page > i { position: absolute; display: block; font-style: normal; pointer-events: none; }   /* scenery */
+  .page > i.e { line-height: 1; font-size: calc(var(--u) * var(--s, 10)); transform: translate(-50%, -50%); }
+
+  /* an animal on the page */
+  .animal { position: absolute; line-height: 1; font-size: calc(var(--u) * var(--s, 22)); transform: translate(-50%, -50%); z-index: 2; }
+  .animal span { display: block; transform-origin: 50% 90%; animation: bob 3.2s ease-in-out infinite; animation-delay: var(--d, 0s); }
+  .animal.flip span { --fx: -1; }
+  @keyframes bob { 0%, 100% { transform: scaleX(var(--fx, 1)) rotate(-2deg); } 50% { transform: scaleX(var(--fx, 1)) rotate(2deg) translateY(-3%); } }
+  .animal.sing span { animation: sing .5s ease-in-out infinite; }
+  @keyframes sing { 0%, 100% { transform: scaleX(var(--fx, 1)) scale(1.12) rotate(-7deg); } 50% { transform: scaleX(var(--fx, 1)) scale(1.28) rotate(7deg) translateY(-6%); } }
+  .animal::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -2%; height: 12%; border-radius: 50%; background: rgba(0,0,0,.16); z-index: -1; }
+
+  /* what the animal says */
+  #bubble { position: absolute; z-index: 5; left: 50%; top: 50%; transform: translate(-50%, -100%) scale(0); transform-origin: 50% 100%; pointer-events: none;
+    background: #fff; border-radius: calc(var(--u) * 5); padding: calc(var(--u) * 1.4) calc(var(--u) * 3.4); font-weight: 900; font-size: calc(var(--u) * 7); white-space: nowrap;
+    box-shadow: 0 5px 0 rgba(0,0,0,.14); transition: transform .12s ease-in; }
+  #bubble::after { content: ""; position: absolute; left: 50%; bottom: calc(var(--u) * -2.4); margin-left: calc(var(--u) * -2); border: calc(var(--u) * 2) solid transparent; border-top-color: #fff; border-bottom-width: 0; border-top-width: calc(var(--u) * 2.6); }
+  #bubble.show { transform: translate(-50%, -100%) scale(1); transition: transform .28s cubic-bezier(.2,1.7,.4,1); }
+
+  /* an animal from another page pops up to answer its button */
+  #cameo { position: absolute; z-index: 4; left: 50%; bottom: 0; line-height: 1; font-size: calc(var(--u) * 46); transform: translate(-50%, 110%); transition: transform .22s ease-in; pointer-events: none; }
+  #cameo.show { transform: translate(-50%, 12%); transition: transform .4s cubic-bezier(.2,1.5,.4,1); }
+  #cameo span { display: block; transform-origin: 50% 90%; }
+  #cameo.show span { animation: sing .5s ease-in-out infinite; }
+
+  /* turning pages */
+  .turn { flex: 0 0 auto; width: calc(var(--u) * 13); height: calc(var(--u) * 13); min-width: 60px; min-height: 60px; border-radius: 50%; background: #ffd24d; color: var(--ink);
+    box-shadow: 0 5px 0 #d9a514; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
+  .turn svg { width: 46%; height: 46%; }
+  .turn.down { transform: translateY(4px); box-shadow: 0 1px 0 #d9a514; }
+  .turn:focus-visible, .key:focus-visible, .animal:focus-visible { outline: 5px solid #fff; outline-offset: 3px; }
+  #dots { position: absolute; z-index: 6; left: 0; right: 0; bottom: 14px; text-align: center; pointer-events: none; }
+  #dots i { display: inline-block; width: 14px; height: 14px; margin: 0 6px; border-radius: 50%; background: rgba(255,255,255,.55); box-shadow: 0 0 0 2px rgba(0,0,0,.12); transition: transform .2s; }
+  #dots i.on { background: #fff; transform: scale(1.5); }
+
+  /* ---- the sound module ---- */
+  #module { flex: 0 0 auto; position: relative; background: var(--module); border-radius: 10px 34px 34px 10px; margin-left: 8px; padding: 14px;
+    box-shadow: 0 10px 0 var(--module-edge), 0 18px 30px rgba(0,0,0,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #grille { flex: 0 0 auto; width: calc(var(--b) * 1.5); height: calc(var(--b) * .42); margin-bottom: calc(var(--b) * .16); border-radius: 99px;
+    background-image: radial-gradient(circle, var(--hole) 0 34%, transparent 38%); background-size: calc(var(--b) * .14) calc(var(--b) * .14); background-position: center; opacity: .75; }
+  #keys { display: grid; grid-template-columns: repeat(var(--cols, 3), var(--b)); grid-auto-rows: var(--b); grid-gap: calc(var(--b) * .16); }
+  .key { position: relative; border-radius: 26%; background: var(--c); box-shadow: 0 calc(var(--b) * .09) 0 var(--cd), 0 calc(var(--b) * .13) calc(var(--b) * .1) rgba(0,0,0,.22);
+    display: flex; align-items: center; justify-content: center; transition: transform .06s, box-shadow .06s, opacity .3s; }
+  .key span { display: flex; align-items: center; justify-content: center; width: 76%; height: 76%; border-radius: 50%; background: #fff; font-size: calc(var(--b) * .5); line-height: 1; }
+  .key.down, .key.on { transform: translateY(calc(var(--b) * .07)); box-shadow: 0 calc(var(--b) * .02) 0 var(--cd), 0 calc(var(--b) * .03) calc(var(--b) * .04) rgba(0,0,0,.22); }
+  .key.on span { animation: keyon .5s ease-in-out infinite; }
+  @keyframes keyon { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+  /* buttons for animals on the open page carry a white ring, like the pictures printed in the book */
+  .key.here::after { content: ""; position: absolute; top: -7%; right: -7%; bottom: -7%; left: -7%; border-radius: 30%; border: calc(var(--b) * .05) solid #fff; pointer-events: none; }
+
+  /* every touch shows where it landed, even one that hits nothing */
+  .ripple { position: fixed; z-index: 9; width: 90px; height: 90px; margin: -45px 0 0 -45px; border-radius: 50%; border: 6px solid rgba(255,255,255,.9); pointer-events: none; animation: ripple .45s ease-out forwards; }
+  @keyframes ripple { 0% { transform: scale(.3); opacity: 1; } 100% { transform: scale(1.2); opacity: 0; } }
+
+  /* portrait: the module goes under the page */
+  body.tall { flex-direction: column; }
+  body.tall #book { border-radius: 34px 34px 10px 10px; }
+  body.tall #stage { border-radius: 24px 24px 6px 6px; }
+  body.tall #module { margin: 8px 0 0; border-radius: 10px 10px 34px 34px; }
+  body.tall #grille { display: none; }
+
+  /* ---- scenery ---- */
+  .sky-day { background: linear-gradient(#69c3ff, #c9ecff 62%); }
+  .sky-gold { background: linear-gradient(#ffb347, #ffe08a 60%); }
+  .sky-night { background: linear-gradient(#141b4d, #2d3f8f 70%); }
+  .sky-pond { background: linear-gradient(#8ad4ff, #d8f3ff 55%); }
+  .ground { left: -10%; right: -10%; bottom: -30%; height: 78%; border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+  .hill { border-radius: 50%; }
+  .sun { width: calc(var(--u) * 20); height: calc(var(--u) * 20); border-radius: 50%; background: #ffd93b; box-shadow: 0 0 0 calc(var(--u) * 3) rgba(255,217,59,.35), 0 0 0 calc(var(--u) * 7) rgba(255,217,59,.18); }
+  .moon { width: calc(var(--u) * 18); height: calc(var(--u) * 18); border-radius: 50%; background: #fff3c4; box-shadow: 0 0 calc(var(--u) * 8) rgba(255,243,196,.6); }
+  .stars { top: 0; left: 0; right: 0; height: 60%; background-image: radial-gradient(circle, #fff 0 1.5px, transparent 2.5px), radial-gradient(circle, #fff 0 1px, transparent 2px); background-size: 97px 83px, 61px 71px; background-position: 13px 9px, 40px 33px; opacity: .8; }
+  .cloud { width: calc(var(--u) * 26); height: calc(var(--u) * 8); border-radius: 99px; background: #fff; opacity: .9; }
+  .cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+  .cloud::before { width: 42%; height: 170%; left: 14%; bottom: 20%; }
+  .cloud::after { width: 34%; height: 130%; right: 16%; bottom: 20%; }
+  .barn { width: calc(var(--u) * 34); height: calc(var(--u) * 30); background: #d63b2f; border: calc(var(--u) * 1) solid #fff; border-bottom: 0;
+    -webkit-clip-path: polygon(0 34%, 50% 0, 100% 34%, 100% 100%, 0 100%); clip-path: polygon(0 34%, 50% 0, 100% 34%, 100% 100%, 0 100%); }
+  .barn::after { content: ""; position: absolute; left: 32%; right: 32%; bottom: 0; height: 46%; background: #7a1f18; border: calc(var(--u) * .8) solid #fff; border-bottom: 0; }
+  .fence { left: 0; right: 0; height: calc(var(--u) * 9); background:
+    linear-gradient(#fff, #fff) 0 30% / 100% 16% no-repeat, linear-gradient(#fff, #fff) 0 70% / 100% 16% no-repeat,
+    repeating-linear-gradient(90deg, #fff 0 calc(var(--u) * 2), transparent calc(var(--u) * 2) calc(var(--u) * 9)); opacity: .95; }
+  .water { border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, #7fd6f5, #2f9fd6); box-shadow: inset 0 calc(var(--u) * 1) 0 rgba(255,255,255,.5); }
+  .house { width: calc(var(--u) * 36); height: calc(var(--u) * 26); background: #ffe2a8; border-radius: calc(var(--u) * 1); }
+  .house::before { content: ""; position: absolute; left: -8%; right: -8%; top: -52%; height: 56%; background: #c94f3d;
+    -webkit-clip-path: polygon(50% 0, 100% 100%, 0 100%); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .house::after { content: ""; position: absolute; left: 14%; bottom: 0; width: 26%; height: 62%; background: #8b5a2b; border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) 0 0;
+    box-shadow: calc(var(--u) * 15) calc(var(--u) * -5) 0 calc(var(--u) * -2) #7fd0ff; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animal span { animation: none; transform: scaleX(var(--fx, 1)); }
+    .page.in-next, .page.in-prev { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main id="book">
+    <div id="head">
+      <button class="turn" id="prev" aria-label="Page before"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4l-8 8 8 8"/></svg></button>
+      <div id="words" aria-live="polite"></div>
+      <button class="turn" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+    <div id="stage">
+      <div id="cameo" aria-hidden="true"><span></span></div>
+      <div id="bubble" aria-hidden="true"></div>
+      <div id="dots" aria-hidden="true"></div>
+    </div>
+  </main>
+  <aside id="module" aria-label="Sound buttons">
+    <div id="grille"></div>
+    <div id="keys"></div>
+  </aside>
+
+<script src="book.js"></script>
+</body>
+</html>
