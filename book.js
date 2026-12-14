@@ -153,13 +153,13 @@
   function antlers(x, y, s) { return pic("reindeer", x, y, s, LEFT); }
   var PENGUIN_PAGES = [
     { text: "Far, far away, something goes... [reindeer] Little Penguin calls back [penguin], “I will find that jingle!”", sky: "sky-snow", far: { reindeer: [84, 34] },
-      scene: prop("cloud", 60, 12, 18) + antlers(84, 44, 10) + hill(48, 42, 76, 50, "#c3dcf0") + prop("iceberg", 24, 34, 46) + ground("#fff") + water(30, 70, 70, 34, ICE) + SNOW,
+      scene: prop("cloud", 60, 12, 18) + antlers(84, 37, 15) + hill(48, 42, 76, 50, "#c3dcf0") + prop("iceberg", 24, 34, 46) + ground("#fff") + water(30, 70, 70, 34, ICE) + SNOW,
       animals: [ { id: "penguin", x: 24, y: 64, s: 34, d: 0 } ] },
     { text: "Waddle, waddle, is that the jingle? [wind] No, it is the wind, blowing by!", sky: "sky-snow", far: { reindeer: [86, 30] },
-      scene: prop("cloud", 70, 12, 16) + antlers(86, 41, 12) + hill(-20, 40, 80, 60, "#d3e6f5") + hill(42, 40, 90, 60, "#c3dcf0") + ground("#fff") + prop("snowpine", 92, 62, 22) + SNOW,
+      scene: prop("cloud", 70, 12, 16) + antlers(86, 35, 16) + hill(-20, 40, 80, 60, "#d3e6f5") + hill(42, 40, 90, 60, "#c3dcf0") + ground("#fff") + prop("snowpine", 92, 62, 22) + SNOW,
       animals: [ { id: "wind", x: 20, y: 60, s: 30, d: 0 }, { id: "penguin", x: 56, y: 72, s: 32, d: .5, f: 1 } ] },
     { text: "Waddle, waddle, is that the jingle? [seal] No, it is Seal, clapping hello!", sky: "sky-snow", far: { reindeer: [80, 28] },
-      scene: prop("cloud", 30, 12, 18) + antlers(80, 41, 14) + hill(40, 40, 90, 50, "#c3dcf0") + ground("#fff") + prop("snowpine", 8, 44, 26) + water(40, 62, 62, 40, ICE) + prop("fish", 92, 70, 8) + SNOW,
+      scene: prop("cloud", 30, 12, 18) + antlers(80, 35, 17) + hill(40, 40, 90, 50, "#c3dcf0") + ground("#fff") + prop("snowpine", 8, 44, 26) + water(40, 62, 62, 40, ICE) + prop("fish", 92, 70, 8) + SNOW,
       animals: [ { id: "penguin", x: 22, y: 70, s: 32, d: 0 }, { id: "seal", x: 68, y: 78, s: 34, d: .5, f: 1 } ] },
     { text: "Waddle, waddle, is that the jingle? [snowman] No, it is Snowman, giggling in the snow!", sky: "sky-snow", far: { reindeer: [88, 30] },
       scene: prop("cloud", 20, 12, 18) + prop("snowpine", 80, 36, 18) + antlers(88, 40, 15) + prop("snowpine", 96, 40, 20) + hill(-20, 42, 140, 60, "#e9f4fb") + ground("#fff") + prop("snowpine", 76, 62, 34, UP) + prop("snowpine", 42, 44, 22) + SNOW,
