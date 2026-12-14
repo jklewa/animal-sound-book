@@ -147,6 +147,7 @@
   .act .flame { animation-duration: .32s; }
   .act .gust { animation-duration: .9s; }
   .puff { transform: scale(.1); }
+  .animal.perch::before { display: none; }   /* up on a fence or a branch: no shadow on the ground */
   .animal::before { content: ""; position: absolute; left: 12%; right: 12%; bottom: -2%; height: 12%; border-radius: 50%; background: rgba(0,0,0,.16); z-index: -1; }
 
   /* what the animal says */

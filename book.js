@@ -118,7 +118,7 @@
     { text: "The sun is up! Rooster flaps his wings, opens his beak, and out comes... [cow]!", sky: "sky-day", as: { cow: "rooster" },
       scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 12, 18) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
              prop("barn", 17, 42, 46, UP) + fence(54, 30) + prop("sunflower", 90, 60, 12) + prop("grass", 12, 94, 10) + prop("daisy", 80, 92, 9),
-      animals: [ { id: "cow", x: 40, y: 66, s: 34, d: .5, z: 4 }, { id: "rooster", x: 62, y: 44, s: 36, d: 0, f: 1, z: 4 } ] },
+      animals: [ { id: "cow", x: 38, y: 68, s: 34, d: .5, z: 5 }, { id: "rooster", x: 68, y: 44, s: 36, d: 0, f: 1, z: 4, air: 1 } ] },
     { text: "“That’s MY sound!” laughs Cow. Rooster tries again, and out comes... [pig]!", sky: "sky-day", as: { pig: "rooster" },
       scene: prop("cloud", 20, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + prop("barn", 84, 34, 36) + ground("#6fbf4d") +
              fence(60, 62, UP) + prop("grass", 8, 94, 10) + prop("flower", 44, 92, 9),
@@ -137,17 +137,17 @@
       animals: [ { id: "dog", x: 20, y: 78, s: 36, d: 0, z: 4 }, { id: "rooster", x: 52, y: 80, s: 24, d: .4, z: 4 }, { id: "sheep", x: 82, y: 42, s: 28, d: .9, f: 1, z: 4 } ] },
     { text: "“That’s MY sound!” laughs Sheep, and Rooster laughs too. Little Bird sings [bird], then asks, “Rooster, what do YOU say?”", sky: "sky-day",
       scene: prop("cloud", 24, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") + prop("tree", 84, 36, 50) + prop("tulip", 12, 90, 10) + prop("tulip", 68, 92, 9),
-      animals: [ { id: "sheep", x: 28, y: 74, s: 36, d: 0 }, { id: "rooster", x: 52, y: 74, s: 30, d: .4 }, { id: "bird", x: 76, y: 44, s: 14, d: .9, f: 1 } ] },
+      animals: [ { id: "sheep", x: 28, y: 74, s: 36, d: 0 }, { id: "rooster", x: 52, y: 74, s: 30, d: .4 }, { id: "bird", x: 76, y: 44, s: 14, d: .9, f: 1, air: 1 } ] },
     { text: "Rooster takes a big, BIG breath, and out comes... [rooster]! “Hooray, THAT’S your sound!” cheer his friends.", sky: "sky-day",
       scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 10, 16) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
              prop("barn", 12, 38, 40) + fence(54, 26) + prop("sunflower", 94, 62, 11) + prop("daisy", 50, 94, 9),
-      animals: [ { id: "rooster", x: 52, y: 42, s: 42, d: 0, f: 1 }, { id: "cow", x: 22, y: 76, s: 36, d: .4 }, { id: "sheep", x: 80, y: 78, s: 32, d: .7, f: 1 }, { id: "bird", x: 74, y: 49, s: 13, d: 1, f: 1 } ] },
+      animals: [ { id: "rooster", x: 52, y: 42, s: 42, d: 0, f: 1, air: 1 }, { id: "cow", x: 22, y: 76, s: 36, d: .4 }, { id: "sheep", x: 80, y: 78, s: 32, d: .7, f: 1 }, { id: "bird", x: 74, y: 49, s: 13, d: 1, f: 1, air: 1 } ] },
     { text: "The moon comes up. Rooster yawns a big sleepy yawn, and out comes... [owl]!", sky: "sky-night", as: { owl: "rooster" },
       scene: STARS + prop("moon", 12, 16, 22) + prop("star", 86, 12, 5) + hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("barn", 62, 44, 50, UP) + fence(62, 0, "right:60%"),
-      animals: [ { id: "rooster", x: 22, y: 54, s: 32, d: 0, z: 4 }, { id: "owl", x: 62, y: 20, s: 18, d: .6 } ] },
+      animals: [ { id: "rooster", x: 22, y: 54, s: 32, d: 0, z: 4, air: 1 }, { id: "owl", x: 62, y: 20, s: 18, d: .6, air: 1 } ] },
     { text: "“Shh, that’s MY sound,” whispers Owl [owl]. Goodnight, silly Rooster, goodnight.", sky: "sky-night", end: 1,
       scene: STARS + prop("moon", 50, 14, 22) + prop("star", 14, 12, 5) + hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("barn", 78, 46, 46) + fence(60, 0, "right:64%"),
-      animals: [ { id: "owl", x: 20, y: 50, s: 30, d: 0 }, { id: "rooster", x: 60, y: 76, s: 24, d: .6 } ] }
+      animals: [ { id: "owl", x: 20, y: 50, s: 30, d: 0, air: 1 }, { id: "rooster", x: 60, y: 76, s: 24, d: .6 } ] }
   ];
 
   // the far-off reindeer: scenery that can still be pressed, and that rings its own bells
@@ -305,6 +305,12 @@
   // Mashing: a second press on the animal that is speaking lets it finish, and two different
   // presses landing together (a palm, both hands) play one sound, not a stutter of several.
   var bubbleTimer = 0, lastAt = 0, lastId = null;
+  // On a story page where someone has borrowed a sound (the rooster who moos), pressing them plays that sound.
+  function voice(id) {
+    var as = PAGES[page] && PAGES[page].as;
+    if (as) for (var k in as) if (as[k] === id) return k;
+    return id;
+  }
   function speak(id) {
     var a = byId[id]; if (!a) return;
     var now = Date.now();
@@ -487,9 +493,10 @@
       b.setAttribute("data-id", a.id);
       b.setAttribute("aria-label", a.name);
       if (pos.f) b.className += " flip";
+      if (pos.air) b.className += " perch";
       b.style.cssText = (pos.css || "left:" + pos.x + "%;top:" + pos.y + "%") + ";--s:" + pos.s + ";--d:-" + pos.d + "s" + (pos.z ? ";z-index:" + pos.z : "");
       var s = el("span"); s.innerHTML = ART.pic[a.id]; b.appendChild(s);
-      press(b, function () { speak(a.id); });
+      press(b, function () { speak(voice(a.id)); });
       pg.appendChild(b);
     });
     $("stage").insertBefore(pg, $("cameo"));
@@ -593,7 +600,7 @@
     var hit = null;
     if ($("stage").contains(target)) hit = nearest(pageEls[page].querySelectorAll(".animal, [data-far]"), x, y, $("stage").clientHeight * .14);
     else if ($("module").contains(target)) hit = nearest($("keys").children, x, y, 60);
-    if (hit) speak(hit.getAttribute("data-id") || hit.getAttribute("data-far"));
+    if (hit) speak(hit.classList.contains("animal") ? voice(hit.getAttribute("data-id")) : hit.getAttribute("data-id") || hit.getAttribute("data-far"));
   }
   if (window.PointerEvent) document.addEventListener("pointerdown", function (e) { touched(e.target, e.clientX, e.clientY); });
   else document.addEventListener("touchstart", function (e) { for (var i = 0; i < e.changedTouches.length; i++) touched(e.target, e.changedTouches[i].clientX, e.changedTouches[i].clientY); });
