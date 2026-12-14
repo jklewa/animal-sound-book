@@ -150,7 +150,8 @@
       animals: [ { id: "owl", x: 20, y: 50, s: 30, d: 0 }, { id: "rooster", x: 60, y: 76, s: 24, d: .6 } ] }
   ];
 
-  function antlers(x, y, s) { return pic("reindeer", x, y, s, LEFT); }
+  // the far-off reindeer: scenery that can still be pressed, and that rings its own bells
+  function antlers(x, y, s) { return pic("reindeer", x, y, s, LEFT).replace('class="e far-pic"', 'class="e far-pic" data-far="reindeer"'); }
   var PENGUIN_PAGES = [
     { text: "Far, far away, something goes... [reindeer] Little Penguin calls back [penguin], “I will find that jingle!”", sky: "sky-snow", far: { reindeer: [84, 34] },
       scene: prop("cloud", 60, 12, 18) + antlers(84, 37, 15) + hill(48, 42, 76, 50, "#c3dcf0") + prop("iceberg", 24, 34, 46) + ground("#fff") + water(30, 70, 70, 34, ICE) + SNOW,
@@ -165,10 +166,10 @@
       scene: prop("cloud", 20, 12, 18) + prop("snowpine", 80, 36, 18) + antlers(88, 40, 15) + prop("snowpine", 96, 40, 20) + hill(-20, 42, 140, 60, "#e9f4fb") + ground("#fff") + prop("snowpine", 76, 62, 34, UP) + prop("snowpine", 42, 44, 22) + SNOW,
       animals: [ { id: "penguin", x: 20, y: 74, s: 32, d: 0, z: 4 }, { id: "snowman", x: 60, y: 66, s: 34, d: .5 } ] },
     { text: "Waddle, waddle, is that the jingle? [polarbear] No, it is Polar Bear, saying a big, friendly hello!", sky: "sky-dusk", far: { reindeer: [86, 26] },
-      scene: prop("moon", 12, 14, 18) + antlers(86, 36, 17) + prop("snowpine", 95, 40, 22) + hill(-20, 42, 90, 60, "#d5e3f5") + ground("#cfdff3") + hill(36, 50, 84, 70, "#b9cdea", UP) + SNOW,
+      scene: prop("moon", 12, 14, 18) + antlers(84, 35, 18) + hill(40, 40, 90, 50, "#c3d3ee") + prop("snowpine", 96, 44, 22) + hill(-20, 42, 90, 60, "#d5e3f5") + ground("#cfdff3") + hill(36, 50, 84, 70, "#b9cdea", UP) + SNOW,
       animals: [ { id: "penguin", x: 20, y: 76, s: 36, d: 0, z: 4 }, { id: "polarbear", x: 64, y: 46, s: 30, d: .5, f: 1 } ] },
-    { text: "Shh... what is that? [boots] Big boots in the snow... it is Santa! [santa]", sky: "sky-dusk", far: { reindeer: [93, 28] },
-      scene: prop("snowpine", 28, 40, 22) + antlers(93, 38, 19) + hill(-20, 44, 140, 60, "#d5e3f5") + ground("#cfdff3") + prop("snowpine", 97, 50, 30, UP) + prop("snowpine", 60, 48, 58, UP) + SNOW,
+    { text: "Shh... what is that? [boots] Big boots in the snow... it is Santa! [santa]", sky: "sky-dusk", far: { reindeer: [42, 30] },
+      scene: prop("snowpine", 28, 40, 22) + antlers(42, 38, 19) + hill(-20, 44, 140, 60, "#d5e3f5") + ground("#cfdff3") + prop("snowpine", 97, 50, 30, UP) + prop("snowpine", 60, 48, 58, UP) + SNOW,
       animals: [ { id: "penguin", x: 18, y: 78, s: 26, d: 0, z: 4 }, { id: "santa", x: 80, y: 60, s: 32, d: .8 }, { id: "boots", x: 58, y: 84, s: 22, d: .4, z: 4 } ] },
     { text: "Waddle, waddle, is THAT the jingle? [reindeer] Yes, yes, YES, it is Reindeer’s bells!", sky: "sky-dusk", big: 1,
       scene: prop("moon", 12, 14, 18) + hill(-20, 42, 90, 60, "#d5e3f5") + hill(40, 40, 90, 60, "#c6d8f0") + ground("#cfdff3") + prop("snowpine", 8, 46, 26) + prop("sleigh", 84, 50, 30) + prop("gift", 86, 44, 9) + SNOW,
@@ -327,7 +328,14 @@
     // In a story a sound can come out of someone else (the rooster who moos), or from far away.
     var star = pageEls[page].querySelector('[data-id="' + ((pg.as && pg.as[id]) || id) + '"]'), far = pg.far && pg.far[id];
     var x, y;
-    if (far) { x = sr.width * far[0] / 100; y = sr.height * far[1] / 100; cameo.classList.remove("show"); }
+    var away = far && pageEls[page].querySelector('[data-far="' + id + '"]');
+    if (away) {                                            // the far-off one is in the picture: it acts and the bubble sits over it
+      act(away, id);
+      var fr = away.getBoundingClientRect();
+      x = fr.left + fr.width / 2 - sr.left; y = fr.top - sr.top;
+      cameo.classList.remove("show");
+    }
+    else if (far) { x = sr.width * far[0] / 100; y = sr.height * far[1] / 100; cameo.classList.remove("show"); }
     else if (star) {
       star.classList.add("sing"); act(star, id);
       var r = star.getBoundingClientRect();
@@ -583,9 +591,9 @@
     setTimeout(function () { if (r.parentNode) r.parentNode.removeChild(r); }, 500);
     if (!book || document.body.classList.contains("shelf") || (target.closest && target.closest(".animal, .key, .turn, #books"))) return;
     var hit = null;
-    if ($("stage").contains(target)) hit = nearest(pageEls[page].querySelectorAll(".animal"), x, y, $("stage").clientHeight * .14);
+    if ($("stage").contains(target)) hit = nearest(pageEls[page].querySelectorAll(".animal, [data-far]"), x, y, $("stage").clientHeight * .14);
     else if ($("module").contains(target)) hit = nearest($("keys").children, x, y, 60);
-    if (hit) speak(hit.getAttribute("data-id"));
+    if (hit) speak(hit.getAttribute("data-id") || hit.getAttribute("data-far"));
   }
   if (window.PointerEvent) document.addEventListener("pointerdown", function (e) { touched(e.target, e.clientX, e.clientY); });
   else document.addEventListener("touchstart", function (e) { for (var i = 0; i < e.changedTouches.length; i++) touched(e.target, e.changedTouches[i].clientX, e.changedTouches[i].clientY); });
