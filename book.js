@@ -108,6 +108,14 @@
       keys: ["snowman", "boots", "wind", "penguin", "seal", "polarbear", "owl", "wolf", "reindeer", "santa", "tree", "fire"] }
   ];
   var ANIMALS = [], PAGES = [], book = null;
+  // What a button shows behind its picture: a little scene, never plain white, so the white
+  // animals (sheep, cow, snowman, polar bear) stand out. Each book has one; a few animals differ.
+  var MEADOW = "linear-gradient(#7cc8ff 0, #b5e2ff 60%, #74c455 60%, #5fb043 100%)",
+      POND = "linear-gradient(#8fd6f5, #58b4e0)", SUNNY = "linear-gradient(#ffd98a 0, #ffc46b 60%, #d99a35 60%)",
+      SANDS = "linear-gradient(#8fd0ff 0, #c4e8ff 60%, #e2a640 60%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
+      DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", GLOW = "linear-gradient(#ffb07a 0, #ff8fa8 62%, #eaf2fb 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)";
+  var SCENE = { animals: MEADOW, winter: DUSK };
+  var BEHIND = { frog: POND, bird: SUNNY, elephant: SANDS, lion: SANDS, monkey: SANDS, owl: NIGHT, wolf: NIGHT, fire: HEARTH, seal: GLOW };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
@@ -330,6 +338,7 @@
     k.setAttribute("data-id", a.id);
     k.style.cssText = "--c:" + a.c + ";--cd:" + a.cd;
     var s = el("span"); s.innerHTML = ART.pic[a.id]; k.appendChild(s);
+    s.style.background = BEHIND[a.id] || SCENE[book.id];
     press(k, function () { speak(a.id); });
     $("keys").appendChild(k);
     keys[a.id] = k;
