@@ -222,10 +222,13 @@
     background-size: 170px 150px, 110px 150px, 230px 150px; background-position: 20px 10px, 70px 80px, 140px 40px; }
   .snow.far { opacity: .6; animation-duration: 15s; background-size: 90px 150px, 130px 150px, 70px 150px; background-position: 40px 60px, 10px 120px, 55px 20px; }
   @keyframes snow { 0% { transform: translateY(0); } 100% { transform: translateY(150px); } }
-  .window { width: calc(var(--u) * 30); height: calc(var(--u) * 30); background: linear-gradient(#141b4d, #2d3f8f); border: calc(var(--u) * 2) solid #fff; border-radius: calc(var(--u) * 2);
-    box-shadow: inset 0 calc(var(--u) * -4) 0 #e4ecfb; }
-  .window::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; margin-left: calc(var(--u) * -1); width: calc(var(--u) * 2); background: #fff; }
-  .window::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; margin-top: calc(var(--u) * -1); height: calc(var(--u) * 2); background: #fff; }
+  /* the window: the night outside (.window), then whoever stands out there, then the frame and sill
+     on top (.frame), so a snowman outside is seen through it */
+  .window, .frame { width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 2); box-sizing: border-box; }
+  .window { background: radial-gradient(circle at 20% 18%, #fff 0, #fff 1.2%, transparent 1.6%), radial-gradient(circle at 78% 12%, #fff 0, #fff 1%, transparent 1.4%), radial-gradient(circle at 60% 34%, #fff 0, #fff .9%, transparent 1.3%), radial-gradient(circle at 12% 46%, #fff 0, #fff 1%, transparent 1.4%), radial-gradient(circle at 88% 50%, #fff 0, #fff 1.1%, transparent 1.5%), linear-gradient(#141b4d 0, #33479a 72%, #dfe9f8 72%); }
+  .frame { z-index: 3; border: calc(var(--u) * 2.4) solid #fff; box-shadow: 0 0 0 calc(var(--u) * .5) rgba(0,0,0,.1); }
+  .frame::before { content: ""; position: absolute; left: calc(var(--u) * -4.4); right: calc(var(--u) * -4.4); top: calc(var(--u) * -4.4); height: calc(var(--u) * 7); background: #c9433a; border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) calc(var(--u) * 4) calc(var(--u) * 4); box-shadow: inset 0 calc(var(--u) * -1.2) 0 rgba(0,0,0,.14); }
+  .frame::after { content: ""; position: absolute; left: calc(var(--u) * -5); right: calc(var(--u) * -5); bottom: calc(var(--u) * -6); height: calc(var(--u) * 3.8); background: #fff; border-radius: calc(var(--u) * 1); box-shadow: 0 calc(var(--u) * .9) 0 rgba(0,0,0,.14); }
   .hearth { width: calc(var(--u) * 48); height: 60%; background: #b5553c; border-top: calc(var(--u) * 4) solid #7a4a2b; border-radius: calc(var(--u) * 1.5) calc(var(--u) * 1.5) 0 0;
     background-image: repeating-linear-gradient(transparent 0 calc(var(--u) * 4), rgba(0,0,0,.12) calc(var(--u) * 4) calc(var(--u) * 4.6)); }
   .hearth::after { content: ""; position: absolute; left: 16%; right: 16%; bottom: 0; height: 62%; background: #2b1a14; border-radius: calc(var(--u) * 12) calc(var(--u) * 12) 0 0; }

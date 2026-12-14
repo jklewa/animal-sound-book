@@ -95,9 +95,10 @@
              prop("cabin", 14, 64, 26) + prop("snowpine", 90, 68, 24) + prop("sleigh", 70, 60, 34) + prop("gift", 50, 90, 10) + SNOW,
       animals: [ { id: "reindeer", x: 32, y: 40, s: 36, d: .3, f: 1 }, { id: "santa", x: 68, y: 46, s: 30, d: 1 } ] },
     { words: "Warm and cozy. Happy holidays!", sky: "room",
-      scene: '<i class="window" style="left:5%;top:6%"></i><i class="hearth" style="left:56%;top:26%"></i><i class="floor"></i>' +
-             prop("gift", 12, 88, 12) + prop("teddy", 48, 88, 12) + prop("stocking", 64, 22, 9) + prop("stocking", 88, 22, 9, "transform:translate(-50%,-50%) scaleX(-1)"),
-      animals: [ { id: "tree", x: 30, y: 60, s: 48, d: 0 }, { id: "fire", x: 76, y: 71, s: 30, d: .5 }, { id: "snowman", x: 11, y: 17, s: 13, d: 1 } ] }
+      scene: '<i class="window" style="left:4%;top:7%"></i><i class="frame" style="left:4%;top:7%"></i><i class="hearth" style="left:56%;top:26%"></i><i class="floor"></i>' +
+             prop("gift", 10, 90, 12) + prop("teddy", 30, 90, 12) + prop("stocking", 64, 22, 9) + prop("stocking", 88, 22, 9, "transform:translate(-50%,-50%) scaleX(-1)"),
+      // the snowman stands outside, seen through the window: placed from the window's corner
+      animals: [ { id: "snowman", s: 30, d: 1, css: "left:calc(4% + var(--u) * 20);top:calc(7% + var(--u) * 23.5)" }, { id: "tree", x: 47, y: 61, s: 46, d: 0 }, { id: "fire", x: 76, y: 71, s: 30, d: .5 } ] }
   ];
 
   // module: the colour of the plastic sound module and its shaded side.
@@ -322,7 +323,7 @@
       b.setAttribute("data-id", a.id);
       b.setAttribute("aria-label", a.name);
       if (pos.f) b.className += " flip";
-      b.style.cssText = "left:" + pos.x + "%;top:" + pos.y + "%;--s:" + pos.s + ";--d:-" + pos.d + "s";
+      b.style.cssText = (pos.css || "left:" + pos.x + "%;top:" + pos.y + "%") + ";--s:" + pos.s + ";--d:-" + pos.d + "s";
       var s = el("span"); s.innerHTML = ART.pic[a.id]; b.appendChild(s);
       press(b, function () { speak(a.id); });
       pg.appendChild(b);
