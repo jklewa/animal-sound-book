@@ -4,12 +4,22 @@ Sound books for the kids' iPad. Each works like a board book with a sound module
 of pictures, and a grid of buttons that play each one's sound. Tapping a picture on the page plays
 it too. Static files only, no server code; once opened it works with no internet.
 
-Two books sit on a shelf:
+Four books sit on a shelf:
 
 - **Animal sounds**: farm, pond, garden, savanna and night, 17 animals.
 - **Winter holiday**: a short story in five pages. Snow at the playground with a snowman, the icy
   pond with a penguin and a seal, a polar bear at dusk, Santa and a reindeer flying by, then home
   by the tree and the fire. 12 sounds.
+- **Silly Rooster** (a story, 10 pages): Rooster wakes up and the wrong sounds keep coming out of
+  his beak: a moo, an oink, a quack. Each friend laughs "That's MY sound!" until he finds his own.
+- **Little Penguin and the Jingle** (a story, 10 pages): Little Penguin hears bells far away and
+  waddles off to find them, meeting the wind, Seal, Snowman and Polar Bear before Santa's reindeer.
+
+In the storybooks a grown-up reads the words and the child supplies the sounds. Each sound sits in
+the sentence as a small picture; the button whose turn it is pulses, and when the page's sounds
+are done the arrow to the next page pulses. Nothing is ever locked: every button works at any time.
+A story page is a `text` with cues like `[cow]` in `book.js`; `as` lets a sound come out of another
+character (Rooster mooing) and `far` plays one from a far-off spot on the page.
 
 The page opens on the book that was open last. To get back to the shelf, hold the small books
 button in the corner of the sound module for one second; a tap on it does nothing.

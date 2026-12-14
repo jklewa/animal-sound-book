@@ -40,7 +40,9 @@
   // The pictures are drawn in art.js. On a page: x, y is where something stands, in % of the page;
   // s is its size, in % of the page's shorter side; d staggers its idle motion.
   function prop(name, x, y, s, style) { return '<i class="e" style="left:' + x + "%;top:" + y + "%;--s:" + s + ";" + (style || "") + '">' + ART.prop[name] + "</i>"; }
-  function hill(x, y, w, h, c) { return '<i class="hill" style="left:' + x + "%;top:" + y + "%;width:" + w + "%;height:" + h + "%;background:" + c + '"></i>'; }
+  // a character drawn as scenery: tiny and far away, or peeking from behind something. Not pressable.
+  function pic(id, x, y, s, style) { return '<i class="e far-pic" style="left:' + x + "%;top:" + y + "%;--s:" + s + ";" + (style || "") + '">' + ART.pic[id] + "</i>"; }
+  function hill(x, y, w, h, c, style) { return '<i class="hill" style="left:' + x + "%;top:" + y + "%;width:" + w + "%;height:" + h + "%;background:" + c + ";" + (style || "") + '"></i>'; }
   function ground(c, h) { return '<i class="ground" style="background:' + c + (h ? ";height:" + h + "%" : "") + '"></i>'; }
   var SNOW = '<i class="snow"></i><i class="snow far"></i>', STARS = '<i class="stars"></i>';
 
@@ -102,12 +104,101 @@
       animals: [ { id: "snowman", s: 30, d: 1, css: "left:calc(4% + var(--u) * 20);top:calc(7% + var(--u) * 23.5)" }, { id: "tree", x: 49, y: 61, s: 46, d: 0, z: 3 }, { id: "fire", x: 76, y: 71, s: 30, d: .5 } ] }
   ];
 
+
+  /* ---------- the storybooks ---------- */
+  // Two stories written for the sound buttons: the text holds cues like [cow] where a sound belongs.
+  // as: a sound that comes out of someone else on the page. far: a sound from a far-off spot (x, y %).
+  var UP = "z-index:3", LEFT = "transform:translate(-50%,-50%) scaleX(-1)";
+  function fence(top, left, style) { return '<i class="fence" style="top:' + top + "%;" + (left ? "left:" + left + "%;" : "") + (style || "") + '"></i>'; }
+  function water(l, t, w, h, style) { return '<i class="water" style="left:' + l + "%;top:" + t + "%;width:" + w + "%;height:" + h + "%;" + (style || "") + '"></i>'; }
+  var ICE = "background:radial-gradient(ellipse at 50% 35%, #e3f6ff, #9fd8f2)";
+  var WINDOW = '<i class="window" style="left:4%;top:7%"></i><i class="frame" style="left:4%;top:7%"></i>';
+
+  var ROOSTER_PAGES = [
+    { text: "The sun is up! Rooster flaps his wings, opens his beak, and out comes... [cow]!", sky: "sky-day", as: { cow: "rooster" },
+      scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 12, 18) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
+             prop("barn", 17, 42, 46, UP) + fence(54, 30) + prop("sunflower", 90, 60, 12) + prop("grass", 12, 94, 10) + prop("daisy", 80, 92, 9),
+      animals: [ { id: "cow", x: 37, y: 62, s: 34, d: .5 }, { id: "rooster", x: 62, y: 44, s: 36, d: 0, f: 1, z: 4 } ] },
+    { text: "“That’s MY sound!” laughs Cow. Rooster tries again, and out comes... [pig]!", sky: "sky-day", as: { pig: "rooster" },
+      scene: prop("cloud", 20, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + prop("barn", 84, 34, 36) + ground("#6fbf4d") +
+             fence(60, 62, UP) + prop("grass", 8, 94, 10) + prop("flower", 44, 92, 9),
+      animals: [ { id: "cow", x: 22, y: 72, s: 40, d: 0, z: 4 }, { id: "rooster", x: 50, y: 76, s: 30, d: .4, f: 1, z: 4 }, { id: "pig", x: 82, y: 60, s: 26, d: .9, f: 1 } ] },
+    { text: "“That’s MY sound!” laughs Pig. Rooster tries again, and out comes... [duck]!", sky: "sky-pond", as: { duck: "rooster" },
+      scene: prop("cloud", 26, 12, 20) + hill(-10, 36, 120, 60, "#8fd46a") + prop("tree", 8, 34, 26) + ground("#74c455") + water(44, 56, 56, 40) + prop("reeds", 94, 60, 14) + prop("flower", 6, 92, 9),
+      animals: [ { id: "pig", x: 18, y: 76, s: 34, d: 0 }, { id: "rooster", x: 43, y: 66, s: 30, d: .4, f: 1 }, { id: "duck", x: 74, y: 74, s: 24, d: .9, f: 1 } ] },
+    { text: "“That’s MY sound!” laughs Duck. Rooster tries again, and out comes... [frog]!", sky: "sky-pond", as: { frog: "rooster" },
+      scene: prop("cloud", 70, 12, 20) + hill(-10, 36, 120, 60, "#8fd46a") + ground("#74c455") + water(0, 56, 48, 40) + prop("reeds", 86, 74, 26, UP) + prop("daisy", 60, 93, 9) + prop("daisy", 70, 90, 8),
+      animals: [ { id: "duck", x: 22, y: 74, s: 30, d: 0 }, { id: "rooster", x: 54, y: 66, s: 30, d: .4, f: 1 }, { id: "frog", x: 84, y: 72, s: 20, d: .9 } ] },
+    { text: "“That’s MY sound!” laughs Frog. Rooster tries again, and out comes... [dog]!", sky: "sky-pond", as: { dog: "rooster" },
+      scene: prop("cloud", 30, 12, 20) + hill(-10, 36, 120, 60, "#8fd46a") + prop("house", 80, 30, 34) + ground("#74c455") + fence(50, 56) + water(-6, 66, 44, 36) + prop("reeds", 4, 62, 12),
+      animals: [ { id: "frog", x: 18, y: 82, s: 26, d: 0 }, { id: "rooster", x: 46, y: 72, s: 30, d: .4, f: 1 }, { id: "dog", x: 80, y: 62, s: 22, d: .9, f: 1 } ] },
+    { text: "“That’s MY sound!” laughs Dog. Poor Rooster sighs a tiny sigh, and out comes... [sheep]!", sky: "sky-day", as: { sheep: "rooster" },
+      scene: prop("sun", 12, 14, 22) + prop("cloud", 56, 12, 18) + hill(-30, 40, 80, 60, "#8fd46a") + ground("#6fbf4d") + hill(52, 46, 70, 70, "#7cc95a", UP) + fence(56, 0, "right:62%") + prop("grass", 44, 94, 10),
+      animals: [ { id: "dog", x: 20, y: 78, s: 36, d: 0, z: 4 }, { id: "rooster", x: 52, y: 80, s: 24, d: .4, z: 4 }, { id: "sheep", x: 82, y: 40, s: 26, d: .9, f: 1 } ] },
+    { text: "“That’s MY sound!” laughs Sheep, and Rooster laughs too. Little Bird sings [bird], then asks, “Rooster, what do YOU say?”", sky: "sky-day",
+      scene: prop("cloud", 24, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") + prop("tree", 84, 36, 50) + prop("tulip", 12, 90, 10) + prop("tulip", 68, 92, 9),
+      animals: [ { id: "sheep", x: 28, y: 74, s: 36, d: 0 }, { id: "rooster", x: 52, y: 74, s: 30, d: .4 }, { id: "bird", x: 76, y: 44, s: 14, d: .9, f: 1 } ] },
+    { text: "Rooster takes a big, BIG breath, and out comes... [rooster]! “Hooray, THAT’S your sound!” cheer his friends.", sky: "sky-day",
+      scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 10, 16) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
+             prop("barn", 12, 38, 40) + fence(54, 26) + prop("sunflower", 94, 62, 11) + prop("daisy", 50, 94, 9),
+      animals: [ { id: "rooster", x: 52, y: 42, s: 42, d: 0, f: 1 }, { id: "cow", x: 22, y: 76, s: 36, d: .4 }, { id: "sheep", x: 80, y: 78, s: 32, d: .7, f: 1 }, { id: "bird", x: 74, y: 49, s: 13, d: 1, f: 1 } ] },
+    { text: "The moon comes up. Rooster yawns a big sleepy yawn, and out comes... [owl]!", sky: "sky-night", as: { owl: "rooster" },
+      scene: STARS + prop("moon", 12, 16, 22) + prop("star", 86, 12, 5) + hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("barn", 62, 44, 50, UP) + fence(62, 0, "right:60%"),
+      animals: [ { id: "rooster", x: 22, y: 54, s: 32, d: 0, z: 4 }, { id: "owl", x: 62, y: 20, s: 18, d: .6 } ] },
+    { text: "“Shh, that’s MY sound,” whispers Owl [owl]. Goodnight, silly Rooster, goodnight.", sky: "sky-night", end: 1,
+      scene: STARS + prop("moon", 50, 14, 22) + prop("star", 14, 12, 5) + hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("barn", 78, 46, 46) + fence(60, 0, "right:64%"),
+      animals: [ { id: "owl", x: 20, y: 50, s: 30, d: 0 }, { id: "rooster", x: 60, y: 76, s: 24, d: .6 } ] }
+  ];
+
+  function antlers(x, y, s) { return pic("reindeer", x, y, s, LEFT); }
+  var PENGUIN_PAGES = [
+    { text: "Far, far away, something goes... [reindeer] Little Penguin calls back [penguin], “I will find that jingle!”", sky: "sky-snow", far: { reindeer: [84, 34] },
+      scene: prop("cloud", 60, 12, 18) + antlers(84, 44, 10) + hill(48, 42, 76, 50, "#c3dcf0") + prop("iceberg", 24, 34, 46) + ground("#fff") + water(30, 70, 70, 34, ICE) + SNOW,
+      animals: [ { id: "penguin", x: 24, y: 64, s: 34, d: 0 } ] },
+    { text: "Waddle, waddle, is that the jingle? [wind] No, it is the wind, blowing by!", sky: "sky-snow", far: { reindeer: [86, 30] },
+      scene: prop("cloud", 70, 12, 16) + antlers(86, 41, 12) + hill(-20, 40, 80, 60, "#d3e6f5") + hill(42, 40, 90, 60, "#c3dcf0") + ground("#fff") + prop("snowpine", 92, 62, 22) + SNOW,
+      animals: [ { id: "wind", x: 20, y: 60, s: 30, d: 0 }, { id: "penguin", x: 56, y: 72, s: 32, d: .5, f: 1 } ] },
+    { text: "Waddle, waddle, is that the jingle? [seal] No, it is Seal, clapping hello!", sky: "sky-snow", far: { reindeer: [80, 28] },
+      scene: prop("cloud", 30, 12, 18) + antlers(80, 41, 14) + hill(40, 40, 90, 50, "#c3dcf0") + ground("#fff") + prop("snowpine", 8, 44, 26) + water(40, 62, 62, 40, ICE) + prop("fish", 92, 70, 8) + SNOW,
+      animals: [ { id: "penguin", x: 22, y: 70, s: 32, d: 0 }, { id: "seal", x: 68, y: 78, s: 34, d: .5, f: 1 } ] },
+    { text: "Waddle, waddle, is that the jingle? [snowman] No, it is Snowman, giggling in the snow!", sky: "sky-snow", far: { reindeer: [88, 30] },
+      scene: prop("cloud", 20, 12, 18) + prop("snowpine", 80, 36, 18) + antlers(88, 40, 15) + prop("snowpine", 96, 40, 20) + hill(-20, 42, 140, 60, "#e9f4fb") + ground("#fff") + prop("snowpine", 76, 62, 34, UP) + prop("snowpine", 42, 44, 22) + SNOW,
+      animals: [ { id: "penguin", x: 20, y: 74, s: 32, d: 0, z: 4 }, { id: "snowman", x: 60, y: 66, s: 34, d: .5 } ] },
+    { text: "Waddle, waddle, is that the jingle? [polarbear] No, it is Polar Bear, saying a big, friendly hello!", sky: "sky-dusk", far: { reindeer: [86, 26] },
+      scene: prop("moon", 12, 14, 18) + antlers(86, 36, 17) + prop("snowpine", 95, 40, 22) + hill(-20, 42, 90, 60, "#d5e3f5") + ground("#cfdff3") + hill(36, 50, 84, 70, "#b9cdea", UP) + SNOW,
+      animals: [ { id: "penguin", x: 20, y: 76, s: 36, d: 0, z: 4 }, { id: "polarbear", x: 64, y: 46, s: 30, d: .5, f: 1 } ] },
+    { text: "Shh... what is that? [boots] Big boots in the snow... it is Santa! [santa]", sky: "sky-dusk", far: { reindeer: [93, 28] },
+      scene: prop("snowpine", 28, 40, 22) + antlers(93, 38, 19) + hill(-20, 44, 140, 60, "#d5e3f5") + ground("#cfdff3") + prop("snowpine", 97, 50, 30, UP) + prop("snowpine", 60, 48, 58, UP) + SNOW,
+      animals: [ { id: "penguin", x: 18, y: 78, s: 26, d: 0, z: 4 }, { id: "santa", x: 80, y: 60, s: 32, d: .8 }, { id: "boots", x: 58, y: 84, s: 22, d: .4, z: 4 } ] },
+    { text: "Waddle, waddle, is THAT the jingle? [reindeer] Yes, yes, YES, it is Reindeer’s bells!", sky: "sky-dusk", big: 1,
+      scene: prop("moon", 12, 14, 18) + hill(-20, 42, 90, 60, "#d5e3f5") + hill(40, 40, 90, 60, "#c6d8f0") + ground("#cfdff3") + prop("snowpine", 8, 46, 26) + prop("sleigh", 84, 50, 30) + prop("gift", 86, 44, 9) + SNOW,
+      animals: [ { id: "reindeer", x: 50, y: 64, s: 46, d: 0, f: 1 }, { id: "penguin", x: 16, y: 80, s: 26, d: .5 }, { id: "santa", x: 86, y: 76, s: 26, d: .8 } ] },
+    { text: "Little Penguin rides in Santa’s sleigh, over the hills to Santa’s house! [reindeer]", sky: "sky-night",
+      scene: STARS + prop("moon", 12, 14, 20) + prop("star", 50, 10, 5) + hill(-20, 50, 90, 60, "#cfdcf3") + hill(40, 46, 90, 60, "#bccdeb") + prop("cabin", 88, 44, 16) + ground("#e4ecfb", 60) + prop("sleigh", 34, 70, 44, UP) + SNOW,
+      animals: [ { id: "santa", x: 40, y: 56, s: 26, d: .3 }, { id: "penguin", x: 24, y: 60, s: 20, d: .6 }, { id: "reindeer", x: 72, y: 68, s: 36, d: 0, z: 4 } ] },
+    { text: "In Santa’s cosy house, the fire goes... [fire] “Welcome, Little Penguin!” laughs Santa. [santa]", sky: "room", far: { reindeer: [20, 20] },
+      scene: WINDOW + '<i class="hearth" style="left:56%;top:26%"></i><i class="floor"></i>' + prop("stocking", 64, 22, 9) + prop("stocking", 88, 22, 9, LEFT) + prop("gift", 8, 90, 10),
+      animals: [ { id: "penguin", x: 26, y: 74, s: 30, d: 0, z: 4 }, { id: "santa", x: 50, y: 68, s: 34, d: .4, z: 4 }, { id: "fire", x: 78, y: 71, s: 30, d: .7 } ] },
+    { text: "Little Penguin found the jingle, and a warm place to sleep. The tree twinkles goodnight. [tree]", sky: "room", far: { reindeer: [20, 20] }, end: 1,
+      scene: WINDOW + '<i class="hearth" style="left:56%;top:26%"></i><i class="floor"></i>' + prop("stocking", 64, 22, 9) + prop("teddy", 30, 88, 10, "z-index:5"),
+      animals: [ { id: "santa", x: 28, y: 64, s: 30, d: .4, z: 4 }, { id: "penguin", x: 16, y: 80, s: 24, d: 0, z: 4 }, { id: "tree", x: 50, y: 60, s: 46, d: .2, z: 4 }, { id: "fire", x: 80, y: 74, s: 24, d: .7 } ] }
+  ];
+
   // module: the colour of the plastic sound module and its shaded side.
   var BOOKS = [
     { id: "animals", title: "Animal sounds", cover: ["cow", "lion", "frog"], sky: "sky-day", module: ["#ffc83a", "#d98f00", "#8a5a00"], pages: FARM_PAGES,
       keys: ["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "lion", "elephant", "monkey", "owl", "wolf"] },
     { id: "winter", title: "Winter holiday", cover: ["snowman", "penguin", "santa"], sky: "sky-snow", module: ["#f0584c", "#b3312a", "#7a1c17"], pages: WINTER_PAGES,
-      keys: ["snowman", "boots", "wind", "penguin", "seal", "polarbear", "owl", "wolf", "reindeer", "santa", "tree", "fire"] }
+      keys: ["snowman", "boots", "wind", "penguin", "seal", "polarbear", "owl", "wolf", "reindeer", "santa", "tree", "fire"] },
+    // The storybooks. grid: [columns when wide, columns when tall]; flow "column" fills the wide grid downwards,
+    // so the same pairs of buttons stay neighbours either way. colors: a button's colour in this book.
+    { id: "rooster", title: "Silly Rooster", kind: "A story", cover: ["cow", "rooster", "pig"], sky: "sky-day", module: ["#62c370", "#2f8f45", "#1d5c2b"], pages: ROOSTER_PAGES, grid: [3, 3],
+      keys: ["bird", "rooster", "owl", "frog", "dog", "sheep", "cow", "pig", "duck"],
+      colors: { rooster: ["#ffc83a", "#d98f00"], owl: ["#3f51b5", "#283593"], bird: ["#7cc8f5", "#3f95c9"], frog: ["#8fd66a", "#5aa23a"], dog: ["#f2b27a", "#c98344"], sheep: ["#c9b8f0", "#9379c9"], cow: ["#ff9a8f", "#d9695c"], pig: ["#ffa9c4", "#e0719a"], duck: ["#ffe27a", "#d9b23a"] } },
+    { id: "penguin", title: "Little Penguin and the Jingle", kind: "A story", cover: ["santa", "penguin", "reindeer"], sky: "sky-snow", module: ["#4aa3e0", "#2573ad", "#164a73"], pages: PENGUIN_PAGES, grid: [2, 5], flow: "column",
+      keys: ["reindeer", "boots", "santa", "fire", "tree", "penguin", "wind", "seal", "snowman", "polarbear"],
+      colors: { reindeer: ["#e2372f", "#a81f19"], boots: ["#ff8a5c", "#d1602f"], santa: ["#ff6b5e", "#c9382c"], fire: ["#ffa53d", "#cf7410"], tree: ["#ffb84d", "#d98a1a"],
+                penguin: ["#8fd0f5", "#4f9ccc"], wind: ["#b5e0fa", "#78b3d9"], seal: ["#9fc5ee", "#6592c9"], snowman: ["#c2e6fb", "#84badb"], polarbear: ["#a9d3f2", "#6ea3cf"] } }
   ];
   var ANIMALS = [], PAGES = [], book = null;
   // What a button shows behind its picture: a little scene, never plain white, so the white
@@ -116,7 +207,7 @@
       POND = "linear-gradient(#8fd6f5, #58b4e0)", SUNNY = "linear-gradient(#ffd98a 0, #ffc46b 60%, #d99a35 60%)",
       SANDS = "linear-gradient(#8fd0ff 0, #c4e8ff 60%, #e2a640 60%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
       DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", GLOW = "linear-gradient(#ffb07a 0, #ff8fa8 62%, #eaf2fb 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)";
-  var SCENE = { animals: MEADOW, winter: DUSK };
+  var SCENE = { animals: MEADOW, winter: DUSK, rooster: MEADOW, penguin: DUSK };
   var BEHIND = { frog: POND, bird: SUNNY, elephant: SANDS, lion: SANDS, monkey: SANDS, owl: NIGHT, wolf: NIGHT, fire: HEARTH, seal: GLOW };
 
   function $(id) { return document.getElementById(id); }
@@ -225,14 +316,19 @@
 
     if (!keys[id]) return;
     keys[id].classList.add("on"); act(keys[id], id);
-    var words = $("words");
-    words.innerHTML = a.line || "The " + a.name + " says <b>" + a.says + "!</b>";
-    words.classList.remove("pop"); void words.offsetWidth; words.classList.add("pop");
+    var pg = PAGES[page], words = $("words");
+    if (pg.text) cuePressed(id);
+    else {
+      words.innerHTML = a.line || "The " + a.name + " says <b>" + a.says + "!</b>";
+      words.classList.remove("pop"); void words.offsetWidth; words.classList.add("pop");
+    }
 
     var stage = $("stage"), sr = stage.getBoundingClientRect(), bubble = $("bubble"), cameo = $("cameo");
-    var star = pageEls[page].querySelector('[data-id="' + id + '"]');
+    // In a story a sound can come out of someone else (the rooster who moos), or from far away.
+    var star = pageEls[page].querySelector('[data-id="' + ((pg.as && pg.as[id]) || id) + '"]'), far = pg.far && pg.far[id];
     var x, y;
-    if (star) {
+    if (far) { x = sr.width * far[0] / 100; y = sr.height * far[1] / 100; cameo.classList.remove("show"); }
+    else if (star) {
       star.classList.add("sing"); act(star, id);
       var r = star.getBoundingClientRect();
       x = r.left + r.width / 2 - sr.left; y = r.top - sr.top;
@@ -243,6 +339,10 @@
       x = sr.width / 2; y = sr.height * .5;
     }
     bubble.textContent = a.says + "!";
+    if (pg.text) {                                         // in a story the bubble also shows whose sound it is
+      var face = el("span", "face"); face.innerHTML = ART.pic[id]; face.style.background = backdrop(id);
+      bubble.insertBefore(face, bubble.firstChild);
+    }
     var half = bubble.offsetWidth / 2 + 10;
     bubble.style.left = Math.max(half, Math.min(sr.width - half, x)) + "px";
     bubble.style.top = Math.max(bubble.offsetHeight + 16, y - 6) + "px";
@@ -251,7 +351,7 @@
   }
   function quiet(id) {
     if (keys[id]) keys[id].classList.remove("on");
-    var star = document.querySelectorAll('.animal[data-id="' + id + '"]');
+    var star = document.querySelectorAll(".animal.sing");
     for (var i = 0; i < star.length; i++) star[i].classList.remove("sing");
     clearTimeout(bubbleTimer);
     bubbleTimer = setTimeout(function () { if (!playing) { $("bubble").classList.remove("show"); $("cameo").classList.remove("show"); } }, 350);
@@ -264,10 +364,54 @@
     $("bubble").classList.remove("show"); $("cameo").classList.remove("show");
     pageEls.forEach(function (p, i) { p.className = "page " + PAGES[i].sky + (i === n ? " show" + (dir ? (dir > 0 ? " in-next" : " in-prev") : "") : ""); });
     page = n;
-    $("words").textContent = PAGES[n].words;
+    document.body.classList.toggle("story", !!PAGES[n].text);
+    $("end").classList.remove("show");
+    if (PAGES[n].text) tell(PAGES[n]); else { cues = []; $("words").textContent = PAGES[n].words; mark(); }
     var dots = $("dots").children;
     for (var i = 0; i < dots.length; i++) dots[i].className = i === n ? "on" : "";
-    ANIMALS.forEach(function (a) { keys[a.id].classList.toggle("here", onPage[a.id] === n); });
+    ANIMALS.forEach(function (a) { keys[a.id].classList.toggle("here", !PAGES[n].text && onPage[a.id] === n); });
+  }
+
+  /* ---------- story pages ---------- */
+  // A story page's text holds cues like [cow]: a little picture of that sound's button, set in the
+  // sentence where the sound belongs. The cue whose turn it is pulses, and so does its button; when
+  // the child presses it the cue is ticked off and the next one takes its turn. After the last, the
+  // arrow to the next page pulses. Every button still works at any time: nothing is ever locked.
+  var cues = [], at = 0;
+  function backdrop(id) { return BEHIND[id] || SCENE[book.id] || MEADOW; }
+  function tell(pg) {
+    var words = $("words"), parts = pg.text.split(/\[(\w+)\]/);
+    words.innerHTML = ""; cues = []; at = 0;
+    parts.forEach(function (part, i) {
+      if (i % 2 === 0) { if (part) words.appendChild(document.createTextNode(part)); return; }
+      var c = el("button", "cue"), s = el("span");
+      c.setAttribute("aria-label", byId[part].name); c.setAttribute("data-id", part);
+      s.innerHTML = ART.pic[part]; s.style.background = backdrop(part); c.appendChild(s);
+      press(c, function () { speak(part); });
+      words.appendChild(c); cues.push({ id: part, el: c });
+    });
+    mark();
+  }
+  function mark() {
+    var want = cues[at] ? cues[at].id : null;
+    cues.forEach(function (c, i) { c.el.className = "cue" + (i < at ? " done" : i === at ? " next" : ""); });
+    ANIMALS.forEach(function (a) { if (keys[a.id]) keys[a.id].classList.toggle("next", a.id === want); });
+    $("next").classList.toggle("go", cues.length > 0 && !want && !PAGES[page].end);
+  }
+  function cuePressed(id) {
+    if (!cues[at] || cues[at].id !== id) return;
+    at++; mark();
+    if (at === cues.length) { if (PAGES[page].end) $("end").classList.add("show"); else sparkle(PAGES[page].big ? 22 : 10); }
+  }
+  // the page's last sound is done: a few stars fly up from the middle of the picture
+  function sparkle(n) {
+    var stage = $("stage");
+    for (var i = 0; i < n; i++) {
+      var s = el("i", "confetti"), a = Math.random() * 6.283, d = 18 + Math.random() * 26;
+      s.style.cssText = "--dx:" + (Math.cos(a) * d).toFixed(1) + ";--dy:" + (Math.sin(a) * d - 14).toFixed(1) + ";animation-delay:" + (Math.random() * .18).toFixed(2) + "s;background:" + ["#ffd23e", "#ff8fc0", "#7fd6f5", "#fff"][i % 4];
+      stage.appendChild(s);
+      (function (s) { setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 1500); })(s);
+    }
   }
 
   /* ---------- sizes ---------- */
@@ -280,9 +424,20 @@
       var rows = Math.ceil(n / c), b = Math.min(boxW / (c * 1.16), boxH / (rows * 1.16));
       if (b > best) { best = b; cols = c; }
     }
+    var flow = "";
+    if (book && book.grid) {                               // a storybook fixes its grid, so buttons keep their neighbours
+      cols = book.grid[tall ? 1 : 0];
+      var rws = Math.ceil(n / cols);
+      best = Math.min(boxW / (cols * 1.16), boxH / (rws * 1.16));
+      if (book.flow === "column" && !tall) flow = rws;
+    }
     var root = document.documentElement.style;
     root.setProperty("--b", Math.floor(Math.min(best, 150)) + "px");
     root.setProperty("--cols", cols);
+    $("keys").style.gridAutoFlow = flow ? "column" : "";
+    $("keys").style.gridTemplateRows = flow ? "repeat(" + flow + ", var(--b))" : "";
+    $("keys").style.gridTemplateColumns = flow ? "none" : "";
+    $("keys").style.gridAutoColumns = flow ? "var(--b)" : "";
     var s = $("stage").getBoundingClientRect();
     root.setProperty("--u", (Math.min(s.width, s.height * 1.25) / 100).toFixed(2) + "px");
     s = $("stage").getBoundingClientRect();                // the words' height follows --u, so measure once more
@@ -319,7 +474,7 @@
     pg.innerHTML = p.scene;
     p.animals.forEach(function (pos) {
       var a = byId[pos.id];
-      if (!(a.id in onPage)) onPage[a.id] = i;
+      if (!(a.id in onPage) && !p.text) onPage[a.id] = i;
       var b = el("button", "animal");
       b.setAttribute("data-id", a.id);
       b.setAttribute("aria-label", a.name);
@@ -338,7 +493,8 @@
     var k = el("button", "key");
     k.setAttribute("aria-label", a.name);
     k.setAttribute("data-id", a.id);
-    k.style.cssText = "--c:" + a.c + ";--cd:" + a.cd;
+    var col = (b.colors && b.colors[a.id]) || [a.c, a.cd];
+    k.style.cssText = "--c:" + col[0] + ";--cd:" + col[1];
     var s = el("span"); s.innerHTML = ART.pic[a.id]; k.appendChild(s);
     s.style.background = BEHIND[a.id] || SCENE[book.id];
     press(k, function () { speak(a.id); });
@@ -361,11 +517,12 @@
   BOOKS.forEach(function (b) {
     var c = el("button", "cover " + b.sky);
     c.setAttribute("aria-label", b.title);
-    c.innerHTML = '<span class="pics">' + b.cover.map(function (id) { return "<span>" + ART.pic[id] + "</span>"; }).join("") + '</span><span class="title">' + b.title + "</span>";
+    c.innerHTML = '<span class="pics">' + b.cover.map(function (id) { return "<span>" + ART.pic[id] + "</span>"; }).join("") + '</span><span class="title">' + b.title + "</span>" + (b.kind ? '<span class="kind">' + b.kind + "</span>" : "");
     c.style.setProperty("--spine", b.module[0]);
     tap(c, function () { open(b); });
     $("covers").appendChild(c);
   });
+  document.documentElement.style.setProperty("--books", BOOKS.length);
 
   // The arrows turn the page when a short press is let go on them: a hand resting on one, or a
   // finger dragged across, turns nothing. One turn at a time, so mashing can't flick through the book.
