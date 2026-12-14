@@ -118,7 +118,7 @@
     { text: "The sun is up! Rooster flaps his wings, opens his beak, and out comes... [cow]!", sky: "sky-day", as: { cow: "rooster" },
       scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 12, 18) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
              prop("barn", 17, 42, 46, UP) + fence(54, 30) + prop("sunflower", 90, 60, 12) + prop("grass", 12, 94, 10) + prop("daisy", 80, 92, 9),
-      animals: [ { id: "cow", x: 37, y: 62, s: 34, d: .5 }, { id: "rooster", x: 62, y: 44, s: 36, d: 0, f: 1, z: 4 } ] },
+      animals: [ { id: "cow", x: 40, y: 66, s: 34, d: .5, z: 4 }, { id: "rooster", x: 62, y: 44, s: 36, d: 0, f: 1, z: 4 } ] },
     { text: "“That’s MY sound!” laughs Cow. Rooster tries again, and out comes... [pig]!", sky: "sky-day", as: { pig: "rooster" },
       scene: prop("cloud", 20, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + prop("barn", 84, 34, 36) + ground("#6fbf4d") +
              fence(60, 62, UP) + prop("grass", 8, 94, 10) + prop("flower", 44, 92, 9),
