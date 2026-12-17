@@ -231,7 +231,7 @@
   function decode(id, data) {
     ctx.decodeAudioData(data, function (buf) {            // callback form: Safari before 14.1 has no promise form
       buffers[id] = buf; env[id] = envelope(buf);
-      if (wanted === id) { wanted = null; start(id); }
+      if (wanted === id) { wanted = null; start(id, 1); }
     }, function () {});
   }
   function load(id) {
@@ -255,14 +255,17 @@
     if (!playing) return;
     var p = playing; playing = null;
     p.src.onended = null;
-    try { p.gain.gain.setValueAtTime(1, ctx.currentTime); p.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + .04); p.src.stop(ctx.currentTime + .05); } catch (e) {}
+    // a short fade, so a sound cut off by the next one slides away instead of clicking off
+    try { p.gain.gain.setValueAtTime(p.vol, ctx.currentTime); p.gain.gain.linearRampToValueAtTime(0, ctx.currentTime + .15); p.src.stop(ctx.currentTime + .16); } catch (e) {}
+    endedAt = Date.now();
     quiet(p.id);
   }
-  function start(id) {
+  function start(id, vol) {
     var src = ctx.createBufferSource(), gain = ctx.createGain();
     src.buffer = buffers[id]; src.connect(gain); gain.connect(ctx.destination);
-    var me = { id: id, src: src, gain: gain, at: ctx.currentTime };
-    src.onended = function () { if (playing === me) { playing = null; quiet(id); } };
+    gain.gain.value = vol;
+    var me = { id: id, src: src, gain: gain, vol: vol, at: ctx.currentTime };
+    src.onended = function () { if (playing === me) { playing = null; endedAt = Date.now(); quiet(id); } };
     playing = me;
     src.start(0);
   }
@@ -302,9 +305,15 @@
   }
 
   /* ---------- an animal speaks ---------- */
-  // Mashing: a second press on the animal that is speaking lets it finish, and two different
-  // presses landing together (a palm, both hands) play one sound, not a stutter of several.
-  var bubbleTimer = 0, lastAt = 0, lastId = null;
+  // Calm for grown-up ears, however the buttons are mashed:
+  // - a sound that is playing finishes when its own button or picture is pressed again;
+  // - a different sound can only cut in once the playing one has had most of a second (or has
+  //   finished, if it is shorter), so mashing two buttons can't make a stutter of half-sounds;
+  // - the same sound again needs a short breath after it ends;
+  // - the same sound over and over gets a little softer each time, down to about half, and is back
+  //   to full as soon as another sound is played or there is a few seconds' pause.
+  var bubbleTimer = 0, lastAt = 0, lastId = null, endedAt = 0, streak = 0;
+  var HOLD = 900, BREATH = 400, RESET = 6000;
   // On a story page where someone has borrowed a sound (the rooster who moos), pressing them plays that sound.
   function voice(id) {
     var as = PAGES[page] && PAGES[page].as;
@@ -314,11 +323,17 @@
   function speak(id) {
     var a = byId[id]; if (!a) return;
     var now = Date.now();
-    if (now - lastAt < 250 || (id === lastId && (playing || wanted) && now - lastAt < 1200)) return;
+    var busy = playing ? playing.id : (wanted && now - lastAt < 1200 ? wanted : null);
+    if (busy) {
+      if (busy === id) return;
+      var len = playing && buffers[busy] ? buffers[busy].duration * 1000 : 1200;
+      if (now - lastAt < Math.min(len, HOLD)) return;
+    } else if (now - lastAt < 250 || (id === lastId && now - endedAt < BREATH)) return;
+    streak = id === lastId && now - Math.max(endedAt, lastAt) < RESET ? streak + 1 : 0;
     lastAt = now; lastId = id;
     initAudio(); wake(); stop();
     wanted = null;
-    if (ctx && buffers[id]) start(id);
+    if (ctx && buffers[id]) start(id, Math.max(.5, 1 - streak * .12));
     else { wanted = id; setTimeout(function () { if (!playing || playing.id !== id) quiet(id); }, 1600); }   // no sound (yet): still act it out
 
     if (!keys[id]) return;
