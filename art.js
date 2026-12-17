@@ -7,6 +7,7 @@
      r:A,V          turn by A degrees while sounding, plus V degrees with the loudness
      t:ax,ay,vx,vy  shift (px)          s:ax,ay,vx,vy  grow (added to 1)
      w:deg,hz       a slow sway           b:sx,sy        scale at rest (for mouths that start shut)
+     h:x,y,deg,hz,ph  a stomp: lift by (x, y) and tilt by deg, then drop, hz times a second (ph: phase 0..1)
    Idle motion (blink, breathe, wag) is CSS in index.html, keyed on the class names. */
 (function () {
   "use strict";
@@ -337,9 +338,9 @@
 
   A.boots = svg(e(100, 190, 92, 7, "#e3eef7") +
     J("puff", 40, 186, "b:.1,.1;s:0,0,1,1", e(34, 180, 9, 6, "#fff") + e(24, 186, 6, 4, "#fff")) + J("puff", 166, 186, "b:.1,.1;s:0,0,1,1", e(176, 178, 9, 6, "#fff") + e(188, 185, 6, 4, "#fff")) +
-    J("boot-l", 70, 190, "t:0,0,0,-18;r:0,-9", p("M44 60h44v88h26q20 0 20 22v16h-90z", "#e2574c") + p("M44 176h90v12h-90z", "#7a3a2a") + ln("M56 188v-6M72 188v-6M88 188v-6M104 188v-6M120 188v-6", "#5a2a1e", 3) +
+    J("boot-l", 70, 190, "h:4,-34,-12,1.5,0", p("M44 60h44v88h26q20 0 20 22v16h-90z", "#e2574c") + p("M44 176h90v12h-90z", "#7a3a2a") + ln("M56 188v-6M72 188v-6M88 188v-6M104 188v-6M120 188v-6", "#5a2a1e", 3) +
       r(38, 46, 56, 26, 13, "#fff8ec") + ln("M52 96h28M52 114h28M52 132h28", "#ffd23e", 4) + ln("M56 96l20 18M76 96l-20 18M56 114l20 18M76 114l-20 18", "#ffd23e", 2.5) + e(110, 160, 10, 5, "#f0736a")) +
-    J("boot-r", 140, 190, "t:0,-16,0,16;r:-8,8", p("M108 80h40v70h22q18 0 18 20v16h-80z", "#c9433a") + p("M108 176h80v12h-80z", "#6a3024") + ln("M118 188v-6M134 188v-6M150 188v-6M166 188v-6", "#4f2218", 3) +
+    J("boot-r", 140, 190, "h:4,-34,-12,1.5,.5", p("M108 80h40v70h22q18 0 18 20v16h-80z", "#c9433a") + p("M108 176h80v12h-80z", "#6a3024") + ln("M118 188v-6M134 188v-6M150 188v-6M166 188v-6", "#4f2218", 3) +
       r(102, 66, 52, 24, 12, "#fff8ec") + ln("M116 112h24M116 128h24M116 144h24", "#ffd23e", 4) + e(166, 162, 9, 4.5, "#de5a50")));
 
   A.wind = svg(
@@ -347,7 +348,7 @@
     J("body", 72, 140, "s:0,0,.07,.07", scallop(72, 108, 34, 9, 24, "#e1edf8") + e(72, 108, 44, 36, "#e1edf8") + scallop(72, 104, 30, 9, 22, "#fff") + e(72, 104, 40, 32, "#fff") +
       ln("M48 84q8-6 16 0M78 84q8-6 16 0", "#9fb8cf", 3) + eye(56, 96, 6.5) + eye(86, 96, 6.5) +
       J("puffc", 48, 112, "s:0,0,.5,.5", e(46, 112, 9, 7, PINK, ' opacity=".8"')) + J("puffc", 92, 112, "s:0,0,.5,.5", e(94, 112, 9, 7, PINK, ' opacity=".8"')) +
-      '<g class="m-shut">' + e(104, 116, 6, 7, "#7a9fbf") + "</g>" + J("m-open", 104, 116, "b:1,0;s:0,.4,0,.6", e(108, 116, 9, 11, "#5f86a8"))));
+      '<g class="m-shut">' + e(71, 117, 5, 6, "#7a9fbf") + "</g>" + J("m-open", 71, 117, "b:1,0;s:0,.4,0,.6", e(71, 119, 8, 10, "#5f86a8"))));
 
   // the body from the front, the head turned to the side
   A.penguin = svg(rig("t:0,0,0,-2",
@@ -453,8 +454,9 @@
     if (u == null) u = v;
     for (var i = 0; i < parts.length; i++) {
       var q = parts[i], s = "", k = q.quick ? v : u;
-      if (q.t) s += "translate(" + (a * q.t[0] + k * q.t[2]).toFixed(2) + "px," + (a * q.t[1] + k * q.t[3]).toFixed(2) + "px) ";
-      if (q.r || q.w) s += "rotate(" + ((q.r ? a * q.r[0] + k * q.r[1] : 0) + (q.w ? a * q.w[0] * Math.sin(t * 6.283 * q.w[1]) : 0)).toFixed(2) + "deg) ";
+      var hop = q.h ? a * Math.max(0, Math.sin(6.283 * (t * q.h[3] + q.h[4]))) : 0;   // up through the arc, then rest on the ground
+      if (q.t || q.h) s += "translate(" + ((q.t ? a * q.t[0] + k * q.t[2] : 0) + (q.h ? hop * q.h[0] : 0)).toFixed(2) + "px," + ((q.t ? a * q.t[1] + k * q.t[3] : 0) + (q.h ? hop * q.h[1] : 0)).toFixed(2) + "px) ";
+      if (q.r || q.w || q.h) s += "rotate(" + ((q.r ? a * q.r[0] + k * q.r[1] : 0) + (q.w ? a * q.w[0] * Math.sin(t * 6.283 * q.w[1]) : 0) + hop * (q.h ? q.h[2] : 0)).toFixed(2) + "deg) ";
       if (q.s || q.b) { var b = q.b || [1, 1], g = q.s || [0, 0, 0, 0]; s += "scale(" + (b[0] + a * g[0] + k * g[2]).toFixed(3) + "," + (b[1] + a * g[1] + k * g[3]).toFixed(3) + ")"; }
       q.el.style.transform = s;
     }
