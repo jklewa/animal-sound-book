@@ -295,8 +295,32 @@
     ALL.forEach(function (a) { load(a.id); });
   }
   // Safari only lets sound start from inside a touch, and suspends it again after a phone call or a
-  // switch of apps, so every touch wakes it.
-  function wake() { if (ctx && ctx.state !== "running" && ctx.resume) ctx.resume(); }
+  // switch of apps, so every touch wakes it. Coming back to the app it can also hand back sound that is
+  // "interrupted", closed, or running with a clock that never moves, and then waking it does nothing:
+  // the app would stay silent until it was closed and reopened. So sound found in any of those states
+  // is replaced by a fresh one (the recordings already loaded are kept and work in the new one).
+  var broken = false;
+  function rebuild() {
+    var old = ctx;
+    if (playing) { var p = playing; playing = null; try { p.src.onended = null; } catch (e) {} quiet(p.id); }
+    try { ctx = new AC(); } catch (e) { return; }
+    broken = false;
+    try { if (old && old.state !== "closed" && old.close) old.close(); } catch (e) {}
+  }
+  function ensure() { if (ctx && (broken || ctx.state === "closed" || ctx.state === "interrupted")) rebuild(); }
+  function wake() {
+    if (!ctx) return;
+    ensure();
+    if (ctx.state !== "running" && ctx.resume) { try { var r = ctx.resume(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  }
+  // back from the background: if the sound is not running, or its clock is stuck, replace it at the next touch
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden || !ctx) return;
+    if (ctx.state !== "running") { broken = true; return; }
+    var c = ctx, t0 = c.currentTime;
+    setTimeout(function () { if (ctx === c && c.currentTime === t0) broken = true; }, 500);
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted && ctx) broken = true; });
 
   function stop() {
     if (!playing) return;
@@ -307,7 +331,11 @@
     endedAt = Date.now();
     quiet(p.id);
   }
-  function start(id, vol) {
+  function start(id, vol, again) {
+    try { begin(id, vol); }
+    catch (e) { if (again) return; broken = true; rebuild(); start(id, vol, true); }
+  }
+  function begin(id, vol) {
     var src = ctx.createBufferSource(), gain = ctx.createGain();
     src.buffer = buffers[id]; src.connect(gain); gain.connect(ctx.destination);
     gain.gain.value = vol;
@@ -336,8 +364,14 @@
     acts.push({ node: node, id: id, parts: ART.rigOf(node), a: 0, v: 0, u: 0, t0: Date.now() });
     if (!raf) { lastTick = Date.now(); raf = requestAnimationFrame(tick); }
   }
+  var heardAt = 0, heardTime = -1;
   function tick() {
     var now = Date.now(), dt = Math.min(.1, (now - lastTick) / 1000); lastTick = now;
+    if (playing) {                                        // the sound must be moving: if the iPad paused it, or it ran past its end, stop
+      if (ctx.currentTime !== heardTime) { heardTime = ctx.currentTime; heardAt = now; }
+      else if (now - heardAt > 1200) { broken = true; stop(); }
+      if (playing && ctx.currentTime - playing.at > playing.src.buffer.duration + .5) stop();
+    } else heardAt = now;
     for (var i = acts.length - 1; i >= 0; i--) {
       var m = acts[i], live = (playing && playing.id === m.id) || wanted === m.id, t = (now - m.t0) / 1000, tv = 0;
       if (live && playing && env[m.id]) tv = env[m.id][Math.floor((ctx.currentTime - playing.at) * 60)] || 0;
@@ -378,7 +412,7 @@
     } else if (now - lastAt < 250 || (id === lastId && now - endedAt < BREATH)) return;
     streak = id === lastId && now - Math.max(endedAt, lastAt) < RESET ? streak + 1 : 0;
     lastAt = now; lastId = id;
-    initAudio(); wake(); stop();
+    initAudio(); wake(); stop(); ensure();
     wanted = null;
     if (ctx && buffers[id]) start(id, Math.max(.5, 1 - streak * .12));
     else { wanted = id; setTimeout(function () { if (!playing || playing.id !== id) quiet(id); }, 1600); }   // no sound (yet): still act it out
@@ -698,7 +732,7 @@
       reloading = true; location.reload();
     });
     navigator.serviceWorker.register("sw.js").then(function (reg) {
-      function check() { if (navigator.onLine !== false) reg.update().catch(function () {}); }
+      function check() { if (reg && navigator.onLine !== false) reg.update().catch(function () {}); }
       document.addEventListener("visibilitychange", function () { if (!document.hidden) check(); });
       window.addEventListener("online", check);
       check();
