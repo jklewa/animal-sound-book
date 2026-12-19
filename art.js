@@ -279,6 +279,89 @@
         h.jaw(24, -4, 15, 4, "#e08a10", "r:8,26", { gap: 5 }) + h.J("bill", 24, -7, "r:-6,-12", h.p(24, -12, "q13 0 17 6v2.500h-17z", "#ffb23e")) + h.eye(14, -12, 5.6))));
   })();
 
+  /* The bird book's birds, all from one builder, the songbird above made general. o: c body, d wings
+     and tail, belly (and belly2, a second patch), bars (stripes on the belly), beak colour, beak
+     (short | long | hook | chisel), bl beak length, legs colour, tail (song | long | wedge | up | fan |
+     none), fan [colours] and eyes (for the peacock), head extras: cap, crest, comb, wattle, ring
+     (eye ring colour), collar, mask; peck: the head knocks with each sound (the woodpecker);
+     tree: drawn clinging to a trunk. */
+  function perch(o) {
+    var c = o.c, d = o.d, h = at(112, 112), bl = o.bl || 15, beak = o.beak || "short", bc = o.bc || "#ffb23e", bd = o.bd || "#e08a10";
+    var tail = "";
+    if (o.tail === "long") tail = J("tail", 64, 138, "r:8,14", p("M68 132l-56 10l2 10l56-8z", d) + p("M68 140l-52 18l5 9l50-16z", o.d2 || d));
+    else if (o.tail === "wedge") tail = J("tail", 64, 138, "r:6,10", p("M70 128l-40 6l-4 14l44 2z", d) + (o.tip ? p("M34 134l-8 14l10 0z", o.tip) : ""));
+    else if (o.tail === "up") tail = J("tail", 64, 128, "r:-8,-10;w:3,1.6", p("M70 132q-26-14-24-44q18 10 30 34z", d) + p("M72 136q-30-4-36-30q22 4 34 22z", o.d2 || d));
+    else if (o.tail === "fan") {                         // a fan of feathers standing up behind the body; it spreads while calling
+      var f = "", n = 13, cols = o.fan;
+      for (var i = 0; i < n; i++) {
+        var a = -160 + i * (140 / (n - 1)), rad = a * Math.PI / 180, x2 = 78 + Math.cos(rad) * 92, y2 = 130 + Math.sin(rad) * 92;
+        f += '<path d="M78 130L' + (78 + Math.cos(rad - .09) * 92).toFixed(1) + " " + (130 + Math.sin(rad - .09) * 92).toFixed(1) + "Q" + (x2 + Math.cos(rad) * 10).toFixed(1) + " " + (y2 + Math.sin(rad) * 10).toFixed(1) + " " +
+             (78 + Math.cos(rad + .09) * 92).toFixed(1) + " " + (130 + Math.sin(rad + .09) * 92).toFixed(1) + 'Z" fill="' + cols[i % cols.length] + '"/>';
+        if (o.eyes) f += e(x2.toFixed(1), y2.toFixed(1), 7, 8, "#2a9d8f") + e(x2.toFixed(1), y2.toFixed(1), 4.5, 5, "#1d3f9e") + e(x2.toFixed(1), (y2 - 1).toFixed(1), 2, 2, "#ffd23e");
+      }
+      tail = J("tail fan", 78, 130, "s:0,0,.12,.12;w:2,.8", f);
+    }
+    else if (o.tail !== "none") tail = J("tail", 64, 138, "r:8,14", p("M68 134l-42 18l6 10l42-14z", d) + p("M68 140l-36 26l10 4l32-22z", o.d2 || d));
+    var bars = o.bars ? ln("M92 138q10 3 20 0M90 146q12 3 24 0M92 154q10 3 20 0M96 162q6 2 12 0", o.bars, 2.5) : "";
+    var upper, lower = bl;
+    if (beak === "long") upper = h.p(24, -13, "q" + (bl * .9) + " 1 " + (bl * 1.25) + " 7v2.5h-" + (bl * 1.25) + "z", bc), lower = bl * 1.2;
+    else if (beak === "chisel") upper = h.p(24, -11, "l" + (bl * 1.4) + " 4l0 2h-" + (bl * 1.4) + "z", bc), lower = bl * 1.3;
+    else if (beak === "hook") upper = h.p(22, -16, "q" + (bl * 1.1) + " -4 " + (bl * 1.1) + " 12q-2 6-6 4q1-6-4-7h-" + (bl * .85) + "z", bc), lower = bl * .6;
+    else upper = h.p(24, -12, "q" + (bl * .9) + " 0 " + (bl * 1.1) + " 6v2.5h-" + (bl * 1.1) + "z", bc);
+    var head =
+      (o.crest ? h.J("crest", 6, -28, "r:-10,-10", o.crest(h)) : "") +
+      (o.comb ? h.p(-4, -26, "q-2-12 6-14q2 6 4 8q0-12 9-13q4 6 2 12q7-6 11-1q1 8-6 12z", "#e2372f") : "") +
+      h.e(8, -8, o.hs || 22, (o.hs || 22) - 1, o.hc || c) +
+      (o.cap ? h.p(-10, -16, "q10-16 32-12q-10 2-16 10q-8 0-16 2z", o.cap) : h.p(-6, -24, "q10-10 24-6q-10 2-16 12z", o.hd || d)) +
+      (o.mask ? h.e(10, -10, 12, 7, o.mask) : "") + (o.face ? h.e(14, -1, 9, 7, o.face) : "") +
+      (o.collar ? h.p(-12, 6, "q16 8 32 0v5q-16 8-32 0z", o.collar) : "") +
+      h.jaw(24, -4, lower, 4, bd, "r:8,26", { gap: 5 }) + h.J("bill", 24, -7, "r:-6,-12", upper) +
+      (o.wattle ? h.J("wattle", 20, 4, "w:10,2.2", h.p(18, 2, "q-4 16 5 18q8-3 4-18z", o.wattle)) : "") +
+      (o.ring ? h.e(14, -12, 8, 8, o.ring) : "") + h.eye(14, -12, o.es || 5.6);
+    var headJ = o.peck ? J("peck bill", 112, 120, "r:4,22", J("head", 112, 112, "", head)) : J("head", 112, 112, "r:-26,-6", head);
+    var legs = o.tree ? "" : ln("M104 160v20m-8 5l8-5l9 5", o.legs || "#d9820f", 3.5);
+    var legs2 = o.tree ? ln("M104 152l12 8m-4-4l6 0M90 156l12 8m-4-4l6 0", o.legs || "#5a5f6a", 4) : ln("M90 162v18m-8 5l8-5l9 5", o.legs || "#f39a1f", 4);
+    var trunk = o.tree ? r(118, 0, 40, 200, 6, "#8a5a36") + ln("M128 20v40M140 80v50M130 150v36", "#6e4528", 3) + e(138, 104, 6, 8, "#5a3a22") : "";
+    return svg(trunk + (o.tail === "fan" ? tail : "") + rig("t:0,0,0,-2",
+      legs + (o.tail !== "fan" ? tail : "") +
+      J("body", 94, 166, "s:0,0,.03,.05", e(94, 134, o.bw || 38, o.bh || 32, c) + (o.belly ? e(108, 142, 22, 22, o.belly) : "") + (o.belly2 ? e(106, 152, 16, 12, o.belly2) : "") + bars + (o.back || "")) +
+      legs2 +
+      J("wing", 112, 124, o.wingM || "r:10,22", p("M114 120q-8 30-46 28q-6-16 10-26q14-6 36-2z", o.wc || d) + (o.wtip ? p("M70 146q-8-2-12-8l14-6z", o.wtip) : "") + ln("M78 138q10 4 24-2M82 130q8 2 20-2", o.wl || "rgba(0,0,0,.18)", 2.5)) +
+      headJ));
+  }
+  var SONG_TAIL = null;
+  A.robin = perch({ c: "#8f6a4c", d: "#6e4f37", belly: "#f07a2e", belly2: "#f6e6d0", hc: "#8f6a4c", face: "#f07a2e", bc: "#4a3a30", bd: "#3a2c24", bl: 11, legs: "#c9a27a" });
+  A.crow = perch({ c: "#34303d", d: "#211e28", hc: "#34303d", bc: "#1b1820", bd: "#121016", beak: "long", bl: 18, tail: "wedge", legs: "#2a2630", wl: "rgba(255,255,255,.14)", es: 5 });
+  A.dove = perch({ c: "#c4bfd0", d: "#a39fb4", belly: "#e8d7e3", hc: "#c4bfd0", collar: "#3b3548", bc: "#c9737f", bd: "#a85663", bl: 9, legs: "#d98a96", wtip: "#6b6680", es: 5 });
+  A.cuckoo = perch({ c: "#8b94a6", d: "#6c7588", belly: "#f4f1ea", bars: "#6c7588", hc: "#8b94a6", ring: "#ffd23e", bc: "#4a4a52", bd: "#2f2f36", bl: 12, tail: "long", d2: "#56607a", legs: "#ffc93e" });
+  A.woodpecker = perch({ c: "#2b2a33", d: "#1c1b22", belly: "#f4f1ea", hc: "#f4f1ea", cap: "#e2372f", mask: "#2b2a33", beak: "chisel", bl: 16, bc: "#4a4a52", bd: "#2f2f36", tail: "wedge", tree: 1, peck: 1,
+    wl: "#f4f1ea", back: e(88, 124, 10, 6, "#f4f1ea") + e(78, 136, 8, 5, "#f4f1ea"), es: 5 });
+  A.gull = perch({ c: "#fbfbfb", d: "#a9b6c4", hc: "#fbfbfb", wtip: "#2b2a33", beak: "long", bl: 16, bc: "#ffd23e", bd: "#f2b200", tail: "wedge", tip: "#2b2a33", legs: "#f4a3a3", ring: "#ffd23e", es: 4.8,
+    wl: "rgba(0,0,0,.1)" });
+  A.parrot = perch({ c: "#e2372f", d: "#2f6fd6", wc: "#ffd23e", d2: "#2f6fd6", hc: "#e2372f", face: "#fff3ee", beak: "hook", bl: 18, bc: "#f6efe2", bd: "#2b2a33", tail: "long", legs: "#7a6f68", wtip: "#2f6fd6" });
+  A.peacock = perch({ c: "#2457c6", d: "#2a9d8f", hc: "#2457c6", d2: "#2a9d8f", tail: "fan", fan: ["#2a9d8f", "#3bb58f", "#249a7d"], eyes: 1, bc: "#c9c2b0", bd: "#a39c8a", bl: 11, legs: "#9c8f80",
+    face: "#fff", crest: function (h) { return h.ln(6, -26, "v-14m0 14l-8-12m8 12l8-12", "#2457c6", 2.5) + h.e(6, -42, 3.5, 3.5, "#2a9d8f") + h.e(-2, -39, 3, 3, "#2a9d8f") + h.e(14, -39, 3, 3, "#2a9d8f"); } });
+  A.hen = perch({ c: "#b5662f", d: "#8e4c1f", belly: "#c97a3d", hc: "#b5662f", comb: 1, wattle: "#e2372f", bc: "#ffb23e", bd: "#e08a10", bl: 11, tail: "up", d2: "#6e3a17", legs: "#ffb23e", bw: 42, bh: 34 });
+  A.chick = perch({ c: "#ffe066", d: "#ffd23e", hc: "#ffe066", hd: "#ffd23e", bc: "#ff9d2e", bd: "#e07a10", bl: 9, tail: "none", legs: "#ff9d2e", bw: 34, bh: 30, hs: 24 });
+  A.turkey = perch({ c: "#6e4a32", d: "#4e3322", belly: "#7f573b", hc: "#9fc3e6", hd: "#9fc3e6", wattle: "#e2372f", tail: "fan", fan: ["#6e4a32", "#8a5f3f", "#e8d7b8", "#5a3c28"], bc: "#e8d7b8", bd: "#c9b896", bl: 11,
+    legs: "#e0a07a", bw: 44, bh: 36, ring: "#e2372f" });
+
+  // the goose: the duck, made bigger and grey-white, with a longer neck
+  A.goose = (function () {
+    var c = "#eceef2", d = "#b9c0cc", h = at(132, 78);
+    return svg(rig("t:0,0,0,-3",
+      J("foot", 104, 170, "", ln("M104 164v16", "#f08a17", 5) + p("M92 190q12-14 28 0z", "#f08a17")) +
+      J("tail", 50, 128, "w:15.6,2.6", p("M54 132q-22-6-30-26q24 0 38 16z", d)) +
+      J("body", 90, 166, "", e(90, 136, 46, 30, c) + e(98, 148, 30, 14, "#fff")) +
+      J("foot", 84, 170, "", ln("M84 164v16", "#ff9d2e", 5) + p("M70 190q14-14 30 0z", "#ff9d2e")) +
+      J("wing", 106, 126, "r:14,10", p("M108 124q-10 26-48 22q-6-14 8-24q16-6 40 2z", d) + ln("M72 138q10 4 24-2M76 130q8 2 18-2", "#97a0ae", 2.5)) +
+      J("neck", 116, 124, "r:-4,-8", ln("M116 124Q120 100 132 78", c, 20) +
+        J("head", 132, 78, "r:-6,-8",
+          h.e(6, -6, 17, 16, c) +
+          h.jaw(18, 2, 24, 5, "#e07a10", "r:0,22", { gap: 6 }) + h.J("bill", 18, -1, "r:0,-12", h.p(18, -8, "q18-2 26 4q3 6-4 7h-22z", "#ff9d2e") + h.e(41, -3, 2, 1.6, "#2b2a33")) +
+          cheek(132 + 4, 78 + 1, "#ffcf9e") + h.eye(9, -9, 4.8)))));
+  })();
+
   A.bee = svg(rig("t:0,-4,0,-3;w:4.2,2.9",
     J("wing", 92, 90, "", e(78, 62, 16, 30, "#dff3ff", ' opacity=".85" transform="rotate(-20 78 62)"')) + J("wing", 104, 90, "", e(108, 58, 16, 32, "#eef9ff", ' opacity=".85" transform="rotate(14 108 58)"')) +
     p("M54 124l-18 4l18 7z", INK) + ln("M84 150l-4 12M98 153v12M112 150l4 12", INK, 3) +

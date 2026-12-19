@@ -113,6 +113,26 @@ Winter holiday (owl and wolf are shared with the animal book):
 | Tree lights | Made for this book (a synthesised chime) | | CC0 |
 | Fire | BigSoundBank 0030, Fireplace | Joseph Sardin | CC0 |
 
+The bird book (the duck, rooster and owl are the ones above). xeno-canto numbers are recordings at
+`https://xeno-canto.org/<number>`.
+
+| Bird | Source | Recordist | Licence |
+|---|---|---|---|
+| Robin | BigSoundBank 1670, Robin | Joseph Sardin | CC0 |
+| Dove | xeno-canto 890276, Eurasian Collared Dove | Geoff Carey | CC BY-NC-SA 4.0 |
+| Woodpecker | xeno-canto 1098819, Great Spotted Woodpecker (drumming) | Christian Bøggild | CC BY-NC-SA 4.0 |
+| Hen | BigSoundBank 0282, Henhouse | Joseph Sardin | CC0 |
+| Chick | BigSoundBank 0431, Chick 2 | Joseph Sardin | CC0 |
+| Turkey | xeno-canto 991221, Wild Turkey | Olivier Swift, Hélène Cartaud | CC BY-NC-SA 4.0 |
+| Goose | xeno-canto 1174837, Greylag Goose | Petr Holecek | CC0 |
+| Cuckoo | xeno-canto 1107363, Common Cuckoo | Christian Bøggild | CC BY-NC-SA 4.0 |
+| Crow | BigSoundBank 0956, Crows | Joseph Sardin | CC0 |
+| Seagull | xeno-canto 1151377, European Herring Gull | Olivier Swift | CC BY-NC-SA 4.0 |
+| Parrot | xeno-canto 830833, Red-and-green Macaw | Jayrson Araujo de Oliveira | CC BY-NC-SA 4.0 |
+| Peacock | xeno-canto 1004128, Indian Peafowl | Radek Grochowski | CC BY-NC-SA 4.0 |
+
+The CC BY-NC-SA clips may be shared only with credit, not for money, and under the same licence.
+
 Wikimedia's file server often refuses cloud addresses outright (HTTP 429 with a ten-minute
 `Retry-After`); retrying does not help. BigSoundBank (`https://bigsoundbank.com/UPLOAD/mp3/<number>.mp3`)
 answers at once.

@@ -34,7 +34,20 @@
     { id: "reindeer", name: "reindeer", says: "Jingle",   line: "The reindeer's bells go <b>Jingle!</b>", c: "#5fd08a", cd: "#2a9c58" },
     { id: "santa",    name: "Santa",    says: "Ho ho ho", line: "Santa says <b>Ho ho ho!</b>",            c: "#ff6b5e", cd: "#c9382c" },
     { id: "tree",     name: "tree",     says: "Twinkle",  line: "The tree lights go <b>Twinkle!</b>",     c: "#5fd08a", cd: "#2a9c58" },
-    { id: "fire",     name: "fire",     says: "Crackle",  line: "The warm fire goes <b>Crackle!</b>",     c: "#ffa53d", cd: "#cf7410" }
+    { id: "fire",     name: "fire",     says: "Crackle",  line: "The warm fire goes <b>Crackle!</b>",     c: "#ffa53d", cd: "#cf7410" },
+    // the bird book
+    { id: "robin",      name: "robin",      says: "Tweet tweet", c: "#ff8a5c", cd: "#d1602f" },
+    { id: "dove",       name: "dove",       says: "Coo",         c: "#c9b8f0", cd: "#9379c9" },
+    { id: "woodpecker", name: "woodpecker", says: "Rat-a-tat",   line: "The woodpecker goes <b>Rat-a-tat-tat!</b>", c: "#ff6b5e", cd: "#c9382c" },
+    { id: "hen",        name: "hen",        says: "Cluck cluck", c: "#ffa53d", cd: "#cf7410" },
+    { id: "chick",      name: "chick",      says: "Peep peep",   c: "#ffe27a", cd: "#d9b23a" },
+    { id: "turkey",     name: "turkey",     says: "Gobble gobble", c: "#c98a5a", cd: "#9a5f34" },
+    { id: "goose",      name: "goose",      says: "Honk",        c: "#7cc8f5", cd: "#3f95c9" },
+    { id: "cuckoo",     name: "cuckoo",     says: "Cuckoo",      c: "#8fd66a", cd: "#5aa23a" },
+    { id: "crow",       name: "crow",       says: "Caw caw",     c: "#8a90a5", cd: "#5d6378" },
+    { id: "gull",       name: "seagull",    says: "Kee-ow",      c: "#5cc8f0", cd: "#2590bd" },
+    { id: "parrot",     name: "parrot",     says: "Squawk",      c: "#ff6b8f", cd: "#d43f66" },
+    { id: "peacock",    name: "peacock",    says: "May-awe",     line: "The peacock calls <b>May-awe!</b>", c: "#3fb5a0", cd: "#22876f" }
   ];
 
   // The pictures are drawn in art.js. On a page: x, y is where something stands, in % of the page;
@@ -185,12 +198,45 @@
       animals: [ { id: "santa", x: 28, y: 64, s: 30, d: .4, z: 4 }, { id: "penguin", x: 16, y: 80, s: 24, d: 0, z: 4 }, { id: "tree", x: 50, y: 60, s: 46, d: .2, z: 4 }, { id: "fire", x: 80, y: 74, s: 24, d: .7 } ] }
   ];
 
+  // Birds: the garden, the farm, the pond, the woods, the seaside, the jungle, and the owl at night.
+  var SAND = "#f2d38a";
+  var BIRD_PAGES = [
+    { words: "Tweet! Who is singing in the garden?", sky: "sky-day",
+      scene: prop("sun", 12, 14, 20) + prop("cloud", 52, 12, 18) + prop("house", 26, 40, 36) + ground("#7ccf5c", 74) + '<i class="fence" style="top:52%;left:46%;right:28%"></i>' +
+             prop("tree", 86, 36, 54) + prop("flower", 46, 92, 9) + prop("tulip", 10, 90, 10) + prop("daisy", 62, 90, 9),
+      animals: [ { id: "robin", x: 54, y: 46, s: 22, d: 0, air: 1, z: 4 }, { id: "dove", x: 26, y: 15, s: 20, d: .6, air: 1 }, { id: "woodpecker", x: 82, y: 48, s: 30, d: 1.1, air: 1 } ] },
+    { words: "Cluck, cluck! Who lives on the farm?", sky: "sky-day",
+      scene: prop("cloud", 30, 12, 18) + hill(-20, 38, 80, 60, "#8fd46a") + hill(45, 34, 85, 60, "#7cc95a") + prop("barn", 82, 38, 40) + ground("#6fbf4d") + prop("grass", 8, 94, 10) + prop("sunflower", 94, 66, 11),
+      animals: [ { id: "hen", x: 22, y: 74, s: 30, d: 0 }, { id: "chick", x: 40, y: 86, s: 14, d: .4, z: 4 }, { id: "rooster", x: 58, y: 64, s: 30, d: .8, f: 1 }, { id: "turkey", x: 80, y: 80, s: 32, d: 1.2, f: 1, z: 4 } ] },
+    { words: "Splish, splash! Who swims in the pond?", sky: "sky-pond",
+      scene: prop("cloud", 70, 12, 18) + hill(-10, 36, 120, 60, "#8fd46a") + prop("tree", 8, 34, 30) + ground("#74c455") + water(28, 58, 64, 38) +
+             prop("reeds", 30, 60, 14) + prop("reeds", 92, 64, 12, "animation-delay:-2s") + prop("flower", 10, 90, 10),
+      animals: [ { id: "duck", x: 46, y: 76, s: 28, d: 0 }, { id: "goose", x: 74, y: 66, s: 34, d: .6, f: 1 } ] },
+    { words: "Cuckoo! Who calls in the woods?", sky: "sky-day",
+      scene: prop("cloud", 50, 10, 16) + hill(-20, 40, 140, 60, "#6fae4d") + ground("#5f9e45") + prop("pine", 10, 40, 46) + prop("pine", 30, 46, 30, "animation-delay:-2s") +
+             prop("pine", 92, 40, 46, "animation-delay:-1s") + prop("pine", 72, 48, 28) + prop("grass", 50, 94, 10),
+      animals: [ { id: "cuckoo", x: 36, y: 58, s: 26, d: 0, air: 1, z: 4 }, { id: "crow", x: 66, y: 76, s: 30, d: .6, f: 1 } ] },
+    { words: "Kee-ow! Who flies by the sea?", sky: "sky-pond",
+      scene: prop("sun", 84, 14, 20) + prop("cloud", 24, 12, 18) + water(-5, 44, 110, 30, "border-radius:0;background:linear-gradient(#4aa8e0,#2f86c4)") + ground(SAND, 48) + prop("fish", 72, 52, 8),
+      animals: [ { id: "gull", x: 40, y: 72, s: 36, d: 0 } ] },
+    { words: "Squawk! Who is hiding in the jungle?", sky: "sky-gold",
+      scene: prop("sun", 50, 14, 22) + hill(-30, 40, 90, 50, "#5fae4a") + hill(40, 36, 100, 60, "#4f9e3e") + ground("#4a9a3a") +
+             prop("palm", 10, 40, 40) + prop("palm", 92, 44, 34, "animation-delay:-2s") + prop("flower", 50, 92, 10),
+      animals: [ { id: "parrot", x: 24, y: 40, s: 24, d: 0, air: 1, z: 4 }, { id: "peacock", x: 60, y: 70, s: 44, d: .6, f: 1 } ] },
+    { words: "Shh... who is awake at night?", sky: "sky-night",
+      scene: STARS + prop("moon", 84, 16, 24) + prop("star", 30, 12, 6) + prop("star", 58, 22, 4, "animation-delay:-1s") +
+             hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("pine", 86, 48, 40),
+      animals: [ { id: "owl", x: 40, y: 56, s: 36, d: 0 } ] }
+  ];
+
   // module: the colour of the plastic sound module and its shaded side.
   var BOOKS = [
     { id: "animals", title: "Animal sounds", cover: ["cow", "lion", "frog"], sky: "sky-day", module: ["#ffc83a", "#d98f00", "#8a5a00"], pages: FARM_PAGES,
       keys: ["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "lion", "elephant", "monkey", "owl", "wolf"] },
     { id: "winter", title: "Winter holiday", cover: ["snowman", "penguin", "santa"], sky: "sky-snow", module: ["#f0584c", "#b3312a", "#7a1c17"], pages: WINTER_PAGES,
       keys: ["snowman", "boots", "wind", "penguin", "seal", "polarbear", "owl", "wolf", "reindeer", "santa", "tree", "fire"] },
+    { id: "birds", title: "Bird sounds", cover: ["robin", "parrot", "owl"], sky: "sky-day", module: ["#3fb5a0", "#22876f", "#14574a"], pages: BIRD_PAGES,
+      keys: ["robin", "dove", "woodpecker", "hen", "chick", "rooster", "turkey", "duck", "goose", "cuckoo", "crow", "gull", "parrot", "peacock", "owl"] },
     // The storybooks. grid: [columns when wide, columns when tall]; flow "column" fills the wide grid downwards,
     // so the same pairs of buttons stay neighbours either way. colors: a button's colour in this book.
     { id: "rooster", title: "Silly Rooster", kind: "A story", cover: ["cow", "rooster", "pig"], sky: "sky-day", module: ["#62c370", "#2f8f45", "#1d5c2b"], pages: ROOSTER_PAGES, grid: [3, 3],
@@ -208,8 +254,9 @@
       POND = "linear-gradient(#8fd6f5, #58b4e0)", SUNNY = "linear-gradient(#ffd98a 0, #ffc46b 60%, #d99a35 60%)",
       SANDS = "linear-gradient(#8fd0ff 0, #c4e8ff 60%, #e2a640 60%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
       DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", GLOW = "linear-gradient(#ffb07a 0, #ff8fa8 62%, #eaf2fb 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)";
-  var SCENE = { animals: MEADOW, winter: DUSK, rooster: MEADOW, penguin: DUSK };
-  var BEHIND = { frog: POND, bird: SUNNY, elephant: SANDS, lion: SANDS, monkey: SANDS, owl: NIGHT, wolf: NIGHT, fire: HEARTH, seal: GLOW };
+  var SCENE = { animals: MEADOW, winter: DUSK, rooster: MEADOW, penguin: DUSK, birds: MEADOW };
+  var BEHIND = { frog: POND, bird: SUNNY, elephant: SANDS, lion: SANDS, monkey: SANDS, owl: NIGHT, wolf: NIGHT, fire: HEARTH, seal: GLOW,
+    gull: POND, parrot: SANDS, peacock: SANDS, goose: POND, crow: MEADOW };
 
   function $(id) { return document.getElementById(id); }
   function el(tag, cls) { var e = document.createElement(tag); if (cls) e.className = cls; return e; }
@@ -307,13 +354,13 @@
   /* ---------- an animal speaks ---------- */
   // Calm for grown-up ears, however the buttons are mashed:
   // - a sound that is playing finishes when its own button or picture is pressed again;
-  // - a different sound can only cut in once the playing one has had most of a second (or has
+  // - a different sound can only cut in once the playing one has had half a second (or has
   //   finished, if it is shorter), so mashing two buttons can't make a stutter of half-sounds;
   // - the same sound again needs a short breath after it ends;
   // - the same sound over and over gets a little softer each time, down to about half, and is back
   //   to full as soon as another sound is played or there is a few seconds' pause.
   var bubbleTimer = 0, lastAt = 0, lastId = null, endedAt = 0, streak = 0;
-  var HOLD = 900, BREATH = 400, RESET = 6000;
+  var HOLD = 500, BREATH = 400, RESET = 6000;
   // On a story page where someone has borrowed a sound (the rooster who moos), pressing them plays that sound.
   function voice(id) {
     var as = PAGES[page] && PAGES[page].as;
