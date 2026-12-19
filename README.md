@@ -46,6 +46,9 @@ Triple-click again to leave.
 
 - A sound starts the moment a finger lands, however long or sloppy the press.
 - A touch that lands beside an animal, or between two buttons, counts for the nearest one.
+- The grid of buttons drives the book: a button turns to the page where its animal is (in a story, the
+  next page that has it) and plays it there, so a child never needs the arrows. A page turn waits a
+  second after the last sound started, so mashing the grid can't flick through the book.
 - Mashing: pressing the animal that is already speaking lets it finish; several touches landing
   together (a palm, both hands) play one sound.
 - Swipes and drags do nothing. Pages turn only with the arrows in the top corners, away from where

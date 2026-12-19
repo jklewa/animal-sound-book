@@ -401,15 +401,46 @@
     if (as) for (var k in as) if (as[k] === id) return k;
     return id;
   }
-  function speak(id) {
-    var a = byId[id]; if (!a) return;
+  // true when the calm rules below would ignore a press of id right now
+  function refused(id) {
     var now = Date.now();
     var busy = playing ? playing.id : (wanted && now - lastAt < 1200 ? wanted : null);
     if (busy) {
-      if (busy === id) return;
+      if (busy === id) return true;
       var len = playing && buffers[busy] ? buffers[busy].duration * 1000 : 1200;
-      if (now - lastAt < Math.min(len, HOLD)) return;
-    } else if (now - lastAt < 250 || (id === lastId && now - endedAt < BREATH)) return;
+      return now - lastAt < Math.min(len, HOLD);
+    }
+    return now - lastAt < 250 || (id === lastId && now - endedAt < BREATH);
+  }
+  // The grid is what a small child presses, so a button also turns the book: it plays on the page where
+  // that animal is, the open page if it is there, else the next page that has it (in a story, the next
+  // page whose words or pictures have it). A page turn waits a second after the last sound started, so
+  // mashing the grid can't flick through the book. Only an animal on no page at all pops up from below.
+  var JUMP = 1000;
+  function pageHas(n, id) {
+    var pg = PAGES[n];
+    if (pg.animals.some(function (a) { return a.id === id; })) return true;
+    if (pg.as && pg.as[id]) return true;
+    if (pg.far && pg.far[id]) return true;
+    return !!pg.text && pg.text.indexOf("[" + id + "]") >= 0;
+  }
+  function pageFor(id) {
+    if (pageHas(page, id)) return page;
+    for (var k = 1; k < PAGES.length; k++) { var n = (page + k) % PAGES.length; if (pageHas(n, id)) return n; }
+    return null;
+  }
+  function playKey(id) {
+    var h = pageFor(id);
+    if (h != null && h !== page) {
+      if (refused(id) || Date.now() - lastAt < JUMP) return;
+      show(h, h > page ? 1 : -1);
+    }
+    speak(id);
+  }
+  function speak(id) {
+    var a = byId[id]; if (!a) return;
+    var now = Date.now();
+    if (refused(id)) return;
     streak = id === lastId && now - Math.max(endedAt, lastAt) < RESET ? streak + 1 : 0;
     lastAt = now; lastId = id;
     initAudio(); wake(); stop(); ensure();
@@ -608,7 +639,7 @@
     k.style.cssText = "--c:" + col[0] + ";--cd:" + col[1];
     var s = el("span"); s.innerHTML = ART.pic[a.id]; k.appendChild(s);
     s.style.background = BEHIND[a.id] || SCENE[book.id];
-    press(k, function () { speak(a.id); });
+    press(k, function () { playKey(a.id); });
     $("keys").appendChild(k);
     keys[a.id] = k;
   });
@@ -695,7 +726,7 @@
     if (!book || document.body.classList.contains("shelf") || (target.closest && target.closest(".animal, .key, .turn, #books"))) return;
     var hit = null;
     if ($("stage").contains(target)) hit = nearest(pageEls[page].querySelectorAll(".animal, [data-far]"), x, y, $("stage").clientHeight * .14);
-    else if ($("module").contains(target)) hit = nearest($("keys").children, x, y, 60);
+    else if ($("module").contains(target)) { hit = nearest($("keys").children, x, y, 60); if (hit) { playKey(hit.getAttribute("data-id")); return; } }
     if (hit) speak(hit.classList.contains("animal") ? voice(hit.getAttribute("data-id")) : hit.getAttribute("data-id") || hit.getAttribute("data-far"));
   }
   if (window.PointerEvent) document.addEventListener("pointerdown", function (e) { touched(e.target, e.clientX, e.clientY); });
