@@ -127,42 +127,6 @@
   var ICE = "background:radial-gradient(ellipse at 50% 35%, #e3f6ff, #9fd8f2)";
   var WINDOW = '<i class="window" style="left:4%;top:7%"></i><i class="frame" style="left:4%;top:7%"></i>';
 
-  var ROOSTER_PAGES = [
-    { text: "The sun is up! Rooster flaps his wings, opens his beak, and out comes... [cow]!", sky: "sky-day", as: { cow: "rooster" },
-      scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 12, 18) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
-             prop("barn", 17, 42, 46, UP) + fence(54, 30) + prop("sunflower", 90, 60, 12) + prop("grass", 12, 94, 10) + prop("daisy", 80, 92, 9),
-      animals: [ { id: "cow", x: 38, y: 68, s: 34, d: .5, z: 5 }, { id: "rooster", x: 68, y: 44, s: 36, d: 0, f: 1, z: 4, air: 1 } ] },
-    { text: "“That’s MY sound!” laughs Cow. Rooster tries again, and out comes... [pig]!", sky: "sky-day", as: { pig: "rooster" },
-      scene: prop("cloud", 20, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + prop("barn", 84, 34, 36) + ground("#6fbf4d") +
-             fence(60, 62, UP) + prop("grass", 8, 94, 10) + prop("flower", 44, 92, 9),
-      animals: [ { id: "cow", x: 22, y: 72, s: 40, d: 0, z: 4 }, { id: "rooster", x: 50, y: 76, s: 30, d: .4, f: 1, z: 4 }, { id: "pig", x: 80, y: 66, s: 28, d: .9, f: 1, z: 4 } ] },
-    { text: "“That’s MY sound!” laughs Pig. Rooster tries again, and out comes... [duck]!", sky: "sky-pond", as: { duck: "rooster" },
-      scene: prop("cloud", 26, 12, 20) + hill(-10, 36, 120, 60, "#8fd46a") + prop("tree", 8, 34, 26) + ground("#74c455") + water(44, 56, 56, 40) + prop("reeds", 94, 60, 14) + prop("flower", 6, 92, 9),
-      animals: [ { id: "pig", x: 18, y: 76, s: 34, d: 0 }, { id: "rooster", x: 43, y: 66, s: 30, d: .4, f: 1 }, { id: "duck", x: 74, y: 74, s: 24, d: .9, f: 1 } ] },
-    { text: "“That’s MY sound!” laughs Duck. Rooster tries again, and out comes... [frog]!", sky: "sky-pond", as: { frog: "rooster" },
-      scene: prop("cloud", 70, 12, 20) + hill(-10, 36, 120, 60, "#8fd46a") + ground("#74c455") + water(0, 56, 48, 40) + prop("reeds", 86, 74, 26, UP) + prop("daisy", 60, 93, 9) + prop("daisy", 70, 90, 8),
-      animals: [ { id: "duck", x: 22, y: 74, s: 30, d: 0 }, { id: "rooster", x: 54, y: 66, s: 30, d: .4, f: 1 }, { id: "frog", x: 80, y: 76, s: 22, d: .9, z: 4 } ] },
-    { text: "“That’s MY sound!” laughs Frog. Rooster tries again, and out comes... [dog]!", sky: "sky-pond", as: { dog: "rooster" },
-      scene: prop("cloud", 30, 12, 20) + hill(-10, 36, 120, 60, "#8fd46a") + prop("house", 80, 30, 34) + ground("#74c455") + fence(50, 56) + water(-6, 66, 44, 36) + prop("reeds", 4, 62, 12),
-      animals: [ { id: "frog", x: 18, y: 82, s: 26, d: 0 }, { id: "rooster", x: 46, y: 72, s: 30, d: .4, f: 1 }, { id: "dog", x: 80, y: 62, s: 22, d: .9, f: 1 } ] },
-    { text: "“That’s MY sound!” laughs Dog. Poor Rooster sighs a tiny sigh, and out comes... [sheep]!", sky: "sky-day", as: { sheep: "rooster" },
-      scene: prop("sun", 12, 14, 22) + prop("cloud", 56, 12, 18) + hill(-30, 40, 80, 60, "#8fd46a") + ground("#6fbf4d") + hill(52, 46, 70, 70, "#7cc95a", UP) + fence(56, 0, "right:62%") + prop("grass", 44, 94, 10),
-      animals: [ { id: "dog", x: 20, y: 78, s: 36, d: 0, z: 4 }, { id: "rooster", x: 52, y: 80, s: 24, d: .4, z: 4 }, { id: "sheep", x: 82, y: 42, s: 28, d: .9, f: 1, z: 4 } ] },
-    { text: "“That’s MY sound!” laughs Sheep, and Rooster laughs too. Little Bird sings [bird], then asks, “Rooster, what do YOU say?”", sky: "sky-day",
-      scene: prop("cloud", 24, 12, 20) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") + prop("tree", 84, 36, 50) + prop("tulip", 12, 90, 10) + prop("tulip", 68, 92, 9),
-      animals: [ { id: "sheep", x: 28, y: 74, s: 36, d: 0 }, { id: "rooster", x: 52, y: 74, s: 30, d: .4 }, { id: "bird", x: 76, y: 44, s: 14, d: .9, f: 1, air: 1 } ] },
-    { text: "Rooster takes a big, BIG breath, and out comes... [rooster]! “Hooray, THAT’S your sound!” cheer his friends.", sky: "sky-day",
-      scene: prop("sun", 88, 14, 24) + prop("cloud", 50, 10, 16) + hill(-20, 40, 80, 60, "#8fd46a") + hill(45, 36, 85, 60, "#7cc95a") + ground("#6fbf4d") +
-             prop("barn", 12, 38, 40) + fence(54, 26) + prop("sunflower", 94, 62, 11) + prop("daisy", 50, 94, 9),
-      animals: [ { id: "rooster", x: 52, y: 42, s: 42, d: 0, f: 1, air: 1 }, { id: "cow", x: 22, y: 76, s: 36, d: .4 }, { id: "sheep", x: 80, y: 78, s: 32, d: .7, f: 1 }, { id: "bird", x: 74, y: 49, s: 13, d: 1, f: 1, air: 1 } ] },
-    { text: "The moon comes up. Rooster yawns a big sleepy yawn, and out comes... [owl]!", sky: "sky-night", as: { owl: "rooster" },
-      scene: STARS + prop("moon", 12, 16, 22) + prop("star", 86, 12, 5) + hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("barn", 62, 44, 50, UP) + fence(62, 0, "right:60%"),
-      animals: [ { id: "rooster", x: 22, y: 54, s: 32, d: 0, z: 4, air: 1 }, { id: "owl", x: 62, y: 20, s: 18, d: .6, air: 1 } ] },
-    { text: "“Shh, that’s MY sound,” whispers Owl [owl]. Goodnight, silly Rooster, goodnight.", sky: "sky-night", end: 1,
-      scene: STARS + prop("moon", 50, 14, 22) + prop("star", 14, 12, 5) + hill(-20, 44, 90, 60, "#1f5a4a") + hill(40, 40, 90, 60, "#1a4f41") + ground("#17463a") + prop("barn", 78, 46, 46) + fence(60, 0, "right:64%"),
-      animals: [ { id: "owl", x: 20, y: 50, s: 30, d: 0, air: 1 }, { id: "rooster", x: 60, y: 76, s: 24, d: .6 } ] }
-  ];
-
   // the far-off reindeer: scenery that can still be pressed, and that rings its own bells
   function antlers(x, y, s) { return pic("reindeer", x, y, s, LEFT).replace('class="e far-pic"', 'class="e far-pic" data-far="reindeer"'); }
   var PENGUIN_PAGES = [
@@ -239,9 +203,6 @@
       keys: ["robin", "dove", "woodpecker", "hen", "chick", "rooster", "turkey", "duck", "goose", "cuckoo", "crow", "gull", "parrot", "peacock", "owl"] },
     // The storybooks. grid: [columns when wide, columns when tall]; flow "column" fills the wide grid downwards,
     // so the same pairs of buttons stay neighbours either way. colors: a button's colour in this book.
-    { id: "rooster", title: "Silly Rooster", kind: "A story", cover: ["cow", "rooster", "pig"], sky: "sky-day", module: ["#62c370", "#2f8f45", "#1d5c2b"], pages: ROOSTER_PAGES, grid: [3, 3],
-      keys: ["bird", "rooster", "owl", "frog", "dog", "sheep", "cow", "pig", "duck"],
-      colors: { rooster: ["#ffc83a", "#d98f00"], owl: ["#3f51b5", "#283593"], bird: ["#7cc8f5", "#3f95c9"], frog: ["#8fd66a", "#5aa23a"], dog: ["#f2b27a", "#c98344"], sheep: ["#c9b8f0", "#9379c9"], cow: ["#ff9a8f", "#d9695c"], pig: ["#ffa9c4", "#e0719a"], duck: ["#ffe27a", "#d9b23a"] } },
     { id: "penguin", title: "Little Penguin and the Jingle", kind: "A story", cover: ["santa", "penguin", "reindeer"], sky: "sky-snow", module: ["#4aa3e0", "#2573ad", "#164a73"], pages: PENGUIN_PAGES, grid: [2, 5], flow: "column",
       keys: ["reindeer", "boots", "santa", "fire", "tree", "penguin", "wind", "seal", "snowman", "polarbear"],
       colors: { reindeer: ["#e2372f", "#a81f19"], boots: ["#ff8a5c", "#d1602f"], santa: ["#ff6b5e", "#c9382c"], fire: ["#ffa53d", "#cf7410"], tree: ["#ffb84d", "#d98a1a"],
@@ -254,7 +215,7 @@
       POND = "linear-gradient(#8fd6f5, #58b4e0)", SUNNY = "linear-gradient(#ffd98a 0, #ffc46b 60%, #d99a35 60%)",
       SANDS = "linear-gradient(#8fd0ff 0, #c4e8ff 60%, #e2a640 60%)", NIGHT = "linear-gradient(#1c245c 0, #33407f 62%, #1f5a4a 62%)",
       DUSK = "linear-gradient(#4f66b8 0, #7f97d8 62%, #c3d3ee 62%)", GLOW = "linear-gradient(#ffb07a 0, #ff8fa8 62%, #eaf2fb 62%)", HEARTH = "linear-gradient(#3a241c, #2b1a14)";
-  var SCENE = { animals: MEADOW, winter: DUSK, rooster: MEADOW, penguin: DUSK, birds: MEADOW };
+  var SCENE = { animals: MEADOW, winter: DUSK, penguin: DUSK, birds: MEADOW };
   var BEHIND = { frog: POND, bird: SUNNY, elephant: SANDS, lion: SANDS, monkey: SANDS, owl: NIGHT, wolf: NIGHT, fire: HEARTH, seal: GLOW,
     gull: POND, parrot: SANDS, peacock: SANDS, goose: POND, crow: MEADOW };
 

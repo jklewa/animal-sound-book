@@ -10,12 +10,13 @@ Four books sit on a shelf:
 - **Winter holiday**: a short story in five pages. Snow at the playground with a snowman, the icy
   pond with a penguin and a seal, a polar bear at dusk, Santa and a reindeer flying by, then home
   by the tree and the fire. 12 sounds.
-- **Silly Rooster** (a story, 10 pages): Rooster wakes up and the wrong sounds keep coming out of
-  his beak: a moo, an oink, a quack. Each friend laughs "That's MY sound!" until he finds his own.
+- **Bird sounds**: seven pages and fifteen birds: robin, dove and woodpecker in the garden; hen,
+  chick, rooster and turkey on the farm; duck and goose at the pond; cuckoo and crow in the woods; a
+  seagull by the sea; parrot and peacock in the jungle; the owl at night.
 - **Little Penguin and the Jingle** (a story, 10 pages): Little Penguin hears bells far away and
   waddles off to find them, meeting the wind, Seal, Snowman and Polar Bear before Santa's reindeer.
 
-In the storybooks a grown-up reads the words and the child supplies the sounds. Each sound sits in
+In the storybook a grown-up reads the words and the child supplies the sounds. Each sound sits in
 the sentence as a small picture; the button whose turn it is pulses, and when the page's sounds
 are done the arrow to the next page pulses. Nothing is ever locked: every button works at any time.
 A story page is a `text` with cues like `[cow]` in `book.js`; `as` lets a sound come out of another
