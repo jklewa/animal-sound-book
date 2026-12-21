@@ -3,7 +3,7 @@
    worker takes over, and the open page reloads into it (see the end of book.js).
    V names the copy. The publish workflow replaces "dev" with the commit, so every push to main is a
    new version without anyone editing this line. */
-var V = "soundbook-dev";
+var V = "soundbook-f4b06c33";
 var FILES = ["./", "index.html", "art.js", "book.js", "manifest.webmanifest", "icon-180.png", "icon-512.png"]
   .concat(["cow", "pig", "sheep", "horse", "rooster", "duck", "goat", "frog", "dog", "cat", "bird", "bee", "lion", "elephant", "monkey", "owl", "wolf", "snowman", "boots", "wind", "penguin", "seal", "polarbear", "reindeer", "santa", "tree", "fire", "robin", "dove", "woodpecker", "hen", "chick", "turkey", "goose", "cuckoo", "crow", "gull", "parrot", "peacock"].map(function (a) { return "sounds/" + a + ".mp3"; }));
 self.addEventListener("install", function (e) {
