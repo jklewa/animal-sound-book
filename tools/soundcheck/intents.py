@@ -16,7 +16,7 @@ MUSIC = {
  "spring": ("a violin with a string orchestra playing a bright cheerful baroque piece", ["violin"]),
  "celloprelude": ("a solo cello playing", ["cello"]),
  "morning": ("a flute playing a gentle melody with an orchestra", ["flute"]),
- "festival": ("a brass fanfare with trumpets and trombones and an orchestra", ["trumpet"]),
+ "firstcall": ("a solo trumpet playing a bugle call", ["trumpet"]),
  "harp": ("a solo harp playing", ["harp"]),
  "mountainking": ("an orchestra playing loudly with crashing drums and cymbals", ["drums"]),
  "italian": ("a full orchestra playing a joyful fast symphony", ["orchestra"]),
