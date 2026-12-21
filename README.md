@@ -97,7 +97,7 @@ CC BY-SA must keep this credit; the CC BY-SA ones are shared under that same lic
 | Owl | Strix aluco male.oga | Vianney Bajart (Vnyyy) | CC BY-SA 4.0 |
 | Goat | BigSoundBank 0279, Bleating Goat | Joseph Sardin | CC0 |
 | Bird | BigSoundBank 1670, Robin | Joseph Sardin | CC0 |
-| Bee | BigSoundBank 0797, Bumblebee against a window | Joseph Sardin | CC0 |
+| Bee | BigSoundBank 1000, Bumblebee | Joseph Sardin | CC0 |
 | Lion | Wikimedia Commons, Lion raring-sound1TamilNadu178.ogg | தகவலுழவன் | Public domain |
 | Monkey | SoundBible, Ape (hoots) then Chimpanzee (calls) | SoundBible (public domain); Mike Koenig | Public domain; CC BY 3.0 |
 | Wolf | Wolf howls.ogg | U.S. Fish and Wildlife Service | Public domain |
@@ -108,14 +108,14 @@ Winter holiday (owl and wolf are shared with the animal book):
 |---|---|---|---|
 | Snowman's giggle | BigSoundBank 1420, Boy 2-3 years old, tickling | Joseph Sardin | CC0 |
 | Boots | BigSoundBank 0208, Footstep in the Snow | Joseph Sardin | CC0 |
-| Wind | BigSoundBank 0147, Whistling of the Wind | Joseph Sardin | CC0 |
-| Penguin | xeno-canto 1036866, African Penguin | African Bioacoustics Community | CC BY-NC-SA 4.0 |
+| Wind | BigSoundBank 0155, Whistling of the Wind | Joseph Sardin | CC0 |
+| Penguin | Wikimedia Commons, 20091121 Little Penguin calls at St Kilda Breakwater.ogg | Mikeybear | CC BY 3.0 |
 | Seal | SoundBible, Seal Call Zoo | Mike Koenig | CC BY 3.0 |
 | Polar bear | SoundBible, Bear (a grizzly, not a polar bear) | SoundBible | CC BY 3.0 |
 | Reindeer's bells | SoundBible, Sleigh Bells Ringing | Mike Koenig | CC BY 3.0 |
 | Santa | BigSoundBank 2074, Santa Claus, Oh Oh Oh | Joseph Sardin | CC0 |
 | Tree lights | Made for this book (a synthesised chime) | | CC0 |
-| Fire | BigSoundBank 0031, Fireplace | Joseph Sardin | CC0 |
+| Fire | BigSoundBank 0030, Fireplace | Joseph Sardin | CC0 |
 
 The bird book (the duck, rooster and owl are the ones above). xeno-canto numbers are recordings at
 `https://xeno-canto.org/<number>`.
@@ -164,8 +164,8 @@ python3 tools/soundcheck/pick.py fire 4 candidates/*.mp3   # the best 4-second w
 It expects the music app checked out next to this one (or set `MUSIC_DIR`). Its verdicts are a
 strong hint, not the last word: still listen to anything it calls weak.
 
-What it found and what changed (December 2026): the bee (heard as a motorboat), the wind (a car),
-the fire (a sliding door), the snowman's giggle (mostly talking) and the penguin (burping) were
-replaced with clips both models agree on; the music app's two trumpet pages now play passages with
-real brass. Still flagged, with no free better recording found: the seal and the monkey; the wind
-is better but still the least certain.
+What it found and what changed (December 2026): it flagged the bee, fire, wind, penguin, seal, monkey,
+woodpecker, peacock and pig, but a grown-up listening preferred the original bee, fire, wind and
+penguin and judged the seal, woodpecker, peacock and pig right as they are. Those are listed in
+`EAR_OK` in `intents.py`, and the check now reports them as "ok (by ear)". Only the snowman's giggle
+was replaced. The models are a strong hint, and an ear has the last word.

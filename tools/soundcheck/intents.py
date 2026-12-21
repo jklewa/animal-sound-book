@@ -62,3 +62,6 @@ AST_ANIMAL = {"cow": ["Cattle, bovinae", "Moo"], "pig": ["Pig", "Oink"], "sheep"
  "tree": ["Chime", "Wind chime", "Tubular bells", "Bell", "Glockenspiel", "Ding", "Jingle, tinkle"], "fire": ["Fire", "Crackle"], "robin": ["Bird vocalization, bird call, bird song", "Chirp, tweet"],
  "dove": ["Pigeon, dove", "Coo"], "hen": ["Chicken, rooster", "Cluck"], "chick": ["Chirp, tweet", "Chicken, rooster"], "turkey": ["Turkey", "Gobble"],
  "goose": ["Goose", "Honk"], "cuckoo": ["Bird vocalization, bird call, bird song"], "crow": ["Crow", "Caw"]}
+
+# Judged right by a grown-up listening, whatever the models say (December 2026). The check reports these as "ok (by ear)".
+EAR_OK = {"animal": {"bee", "fire", "wind", "penguin", "seal", "woodpecker", "peacock", "pig"}, "music": {"egmont"}}

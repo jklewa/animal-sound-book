@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(__file__)); import clap, astnet as A
 HERE = os.path.dirname(os.path.abspath(__file__))
 ANIMAL_DIR = os.environ.get("ANIMAL_DIR", os.path.join(HERE, "..", ".."))
 MUSIC_DIR = os.environ.get("MUSIC_DIR", os.path.join(HERE, "..", "..", "..", "music-sound-book"))
-from intents import ANIMAL, ANIMAL_EXTRA, MUSIC, INSTRUMENT, AST_ANIMAL
+from intents import ANIMAL, ANIMAL_EXTRA, MUSIC, INSTRUMENT, AST_ANIMAL, EAR_OK
 # no AudioSet label of their own: elephant, monkey, seal, penguin, gull, woodpecker, parrot, peacock (CLAP decides; AST must not hear something else)
 WRONG = ["Fart", "Burping, eructation", "Vehicle", "Car", "Speech", "Silence", "Insect", "Cricket", "Boing", "Whir", "Engine", "Traffic noise, roadway noise", "Music"]
 AST_INST = {"piano": ["Piano"], "violin": ["Violin, fiddle", "String section", "Bowed string instrument"], "cello": ["Cello", "Bowed string instrument"],
@@ -45,6 +45,8 @@ for cid, (want, insts) in MUSIC.items():
     if insts == ["english horn"] or insts == ["celesta"]: verdict += " (no exact label)"
     rows.append({"app": "music", "id": cid, "want": want, "verdict": verdict, "how": "instrument " + ", ".join("%s %.2f (first 10 s %.2f)" % (i, per[i], early[i]) for i in insts),
                  "clap_rank": crank, "ast_top": A.top(p, 4)})
+for r in rows:
+    if r["id"] in EAR_OK.get(r["app"], ()) and not r["verdict"].startswith("ok"): r["verdict"] = "ok (by ear)"
 json.dump(rows, open(sys.argv[1] if len(sys.argv) > 1 else "soundcheck.json", "w"), indent=1)
 for r in rows:
     extra = ""
